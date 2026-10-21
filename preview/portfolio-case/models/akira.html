@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="晶：《公主连结》角色设定的卡通渲染，Character Modeling · Texture · NPR。">
+  <title>晶 | 東雲 MEGUMI</title>
+  <link rel="stylesheet" href="/characters/character-cards.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/home/brand.css">
+  <link rel="stylesheet" href="/home/type.css">
+  <link rel="stylesheet" href="/models/case.css">
+  <script src="/characters/assets/vendor/lucide.min.js" defer></script>
+  <script type="importmap">
+    {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="/akira-viewer.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#showcase">跳转到作品</a>
+  <header class="site-header wrap">
+    <a class="brand brand-logo" href="/" aria-label="東雲 Megumi 首页"><img class="brand-image" data-brand="light" src="/home/assets/brand.png" alt="東雲 Megumi" width="2076" height="758"></a>
+    <nav class="desktop-nav" aria-label="主要导航">
+      <a href="/models/">模型总览</a><a href="#details">制作细节</a><a href="/news/">手记</a>
+    </nav>
+    <a class="commission-link" href="/commission/">委托咨询<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+  </header>
+
+  <main>
+    <section class="case-heading wrap">
+      <div class="breadcrumb"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/models/">模型总览</a><span aria-hidden="true">/</span><span>晶</span></div>
+      <div class="title-row"><div><h1 id="caseTitle">晶<span>AKIRA</span></h1><p class="project-type">Character Modeling · Texture · NPR</p></div><span class="local-label">游戏精度模型</span></div>
+    </section>
+
+    <section class="showcase wrap" id="showcase" aria-label="角色立绘">
+      <div class="showcase-bar">
+        <div class="mode-tabs" role="tablist" aria-label="展示模式">
+          <button id="mode-pair" role="tab" aria-selected="true" aria-controls="showcasePanel" data-mode="pair">立绘与模型</button>
+          <button id="mode-compare" role="tab" aria-selected="false" aria-controls="showcasePanel" tabindex="-1" data-mode="compare">白模与贴图</button>
+        </div>
+      </div>
+      <div class="showcase-panel duo" id="showcasePanel" data-mode="pair">
+        <figure class="reference-figure">
+          <figcaption class="stage-caption"><span>01</span> 角色原画 <button class="icon-button" id="openReference" title="查看完整原画" aria-label="查看完整原画"><i data-lucide="expand" aria-hidden="true"></i></button></figcaption>
+          <div class="reference-crop full"><img id="referenceImage" src="/home/assets/akira-concept.png" alt="晶角色原画" fetchpriority="high"></div>
+        </figure>
+        <div class="model-figure">
+          <div class="stage-caption"><span>02</span><span id="modelCaption">3D 模型 · base color</span><span class="model-live" id="liveLabel"><span aria-hidden="true"></span>实时</span></div>
+          <div class="model-canvas" id="modelCanvas">
+            <div class="load-state" id="loadState" role="status"><span class="loading-ring" aria-hidden="true"></span><span id="loadText">正在加载模型</span><progress id="loadProgress" max="100" value="0" aria-label="模型加载进度"></progress><button id="retryModel" hidden>重新加载</button></div>
+            <div class="comparison-overlay" id="comparisonOverlay" hidden>
+              <span class="compare-label clay-label">白模</span><span class="compare-label texture-label">基础贴图</span>
+              <div class="split-line" id="splitLine"><span class="split-grip" aria-hidden="true"><i data-lucide="move-horizontal"></i></span></div>
+            </div>
+          </div>
+          <div class="model-bottom-bar">
+            <input id="splitRange" type="range" min="0" max="100" value="50" aria-label="白模与贴图分界线" aria-valuetext="白模 50%，贴图 50%" hidden>
+            <div class="model-tools" role="group" aria-label="模型操作">
+              <button class="icon-button" id="autoRotate" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><i data-lucide="rotate-3d" aria-hidden="true"></i></button>
+              <button class="icon-button" id="resetView" title="恢复正面视角" aria-label="恢复正面视角"><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+              <button class="icon-button" id="fullscreen" title="全屏查看模型" aria-label="全屏查看模型"><i data-lucide="maximize" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="case-caption"><p>Model <span>Megumi</span></p><p>Reference <span>原画：《公主连结》角色设定</span></p><a href="#details">模型信息<i data-lucide="arrow-down-right" aria-hidden="true"></i></a></div>
+    </section>
+
+    <section class="detail-section wrap" id="details" aria-labelledby="detailsTitle">
+      <div class="section-heading"><p class="section-number">01 / DETAILS</p><h2 id="detailsTitle">二次元卡通渲染的一步步。</h2></div>
+      <div class="detail-grid">
+        <figure class="detail-item" data-large="/home/assets/large/akira-views-large.jpg" data-caption="四视图 · Four views"><button class="detail-picture" type="button" aria-label="放大查看四视图"><img src="/characters/assets/images/portfolio/akira-views.jpg" alt="四视图" loading="lazy"></button><figcaption class="detail-title">四视图<span>Four views</span></figcaption></figure>
+        <figure class="detail-item" data-large="/home/assets/large/akira-clay-large.jpg" data-caption="白模 · Clay render"><button class="detail-picture" type="button" aria-label="放大查看白模"><img src="/characters/assets/images/portfolio/akira-clay.jpg" alt="白模" loading="lazy"></button><figcaption class="detail-title">白模<span>Clay render</span></figcaption></figure>
+        <figure class="detail-item" data-large="/home/assets/large/akira-wire-large.jpg" data-caption="布线 · Wireframe"><button class="detail-picture" type="button" aria-label="放大查看布线"><img src="/characters/assets/images/portfolio/akira-wire.jpg" alt="布线" loading="lazy"></button><figcaption class="detail-title">布线<span>Wireframe</span></figcaption></figure>
+      </div>
+      <details class="model-details" id="modelDetails"><summary>模型信息<i data-lucide="plus" aria-hidden="true"></i></summary><dl>
+        <div><dt>三角面</dt><dd>40,948</dd></div>
+        <div><dt>UV</dt><dd>身体 / 服装 / 头发 / 面部</dd></div>
+        <div><dt>软件</dt><dd>Blender 5.2</dd></div>
+        <div><dt>风格</dt><dd>二次元卡通</dd></div>
+      </dl></details>
+    </section>
+
+    <section class="texture-section wrap" id="textures" aria-labelledby="texturesTitle">
+      <div class="section-heading"><p class="section-number">02 / TEXTURES</p><h2 id="texturesTitle">贴图分解</h2></div>
+      <div class="texture-groups">
+        <div class="texture-group">
+          <p class="texture-group-name">衣服<small>CLOTHES_01</small></p>
+          <ul class="texture-list">
+            <li><img src="/home/assets/textures/akira/body01_d.jpg" alt="body01_d" loading="lazy"><span>body01_d</span></li>
+            <li><img src="/home/assets/textures/akira/body01_n.jpg" alt="body01_n" loading="lazy"><span>body01_n</span></li>
+            <li><img src="/home/assets/textures/akira/FTM_01.jpg" alt="FTM_01" loading="lazy"><span>FTM_01</span></li>
+            <li><img src="/home/assets/textures/akira/RGID_01.jpg" alt="RGID_01" loading="lazy"><span>RGID_01</span></li>
+            <li><img src="/home/assets/textures/akira/Matcap_D.jpg" alt="Matcap_D" loading="lazy"><span>Matcap_D</span></li>
+            <li><img src="/home/assets/textures/akira/Matcap.jpg" alt="Matcap" loading="lazy"><span>Matcap</span></li>
+          </ul>
+        </div>
+        <div class="texture-group">
+          <p class="texture-group-name">外套<small>CLOTHES_02</small></p>
+          <ul class="texture-list">
+            <li><img src="/home/assets/textures/akira/body02_d.jpg" alt="body02_d" loading="lazy"><span>body02_d</span></li>
+            <li><img src="/home/assets/textures/akira/body02_n.jpg" alt="body02_n" loading="lazy"><span>body02_n</span></li>
+            <li><img src="/home/assets/textures/akira/FTM_02.jpg" alt="FTM_02" loading="lazy"><span>FTM_02</span></li>
+            <li><img src="/home/assets/textures/akira/RGID_02.jpg" alt="RGID_02" loading="lazy"><span>RGID_02</span></li>
+          </ul>
+        </div>
+        <div class="texture-group">
+          <p class="texture-group-name">头发<small>HAIR</small></p>
+          <ul class="texture-list">
+            <li><img src="/home/assets/textures/akira/Hair_D.jpg" alt="Hair_D" loading="lazy"><span>Hair_D</span></li>
+            <li><img src="/home/assets/textures/akira/Hair_FTM.jpg" alt="Hair_FTM" loading="lazy"><span>Hair_FTM</span></li>
+            <li><img src="/home/assets/textures/akira/Hair_HM.jpg" alt="Hair_HM" loading="lazy"><span>Hair_HM</span></li>
+            <li><img src="/home/assets/textures/akira/Hair_HN.jpg" alt="Hair_HN" loading="lazy"><span>Hair_HN</span></li>
+          </ul>
+        </div>
+        <div class="texture-group">
+          <p class="texture-group-name">面部<small>FACE</small></p>
+          <ul class="texture-list">
+            <li><img src="/home/assets/textures/akira/Face.jpg" alt="Face" loading="lazy"><span>Face</span></li>
+            <li><img src="/home/assets/textures/akira/Face_HET.jpg" alt="Face_HET" loading="lazy"><span>Face_HET</span></li>
+            <li><img src="/home/assets/textures/akira/Face_ID.jpg" alt="Face_ID" loading="lazy"><span>Face_ID</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="motion-section wrap" id="motion" aria-labelledby="motionTitle">
+      <div class="motion-heading">
+        <p class="section-number">03 / MOTION</p>
+        <h2 id="motionTitle">动态展示</h2>
+        <p class="motion-name">晶<span>AKIRA</span></p>
+        <dl class="motion-meta">
+          <div><dt>时长</dt><dd>17 秒</dd></div>
+          <div><dt>画面</dt><dd>1080p 转 1280×720</dd></div>
+          <div><dt>模型</dt><dd>Megumi</dd></div>
+        </dl>
+      </div>
+      <figure class="motion-figure">
+        <div class="motion-stage video-stage">
+          <video id="motionVideo" poster="/home/assets/motion/akira-motion.jpg" controls muted loop playsinline preload="none">
+            <source src="/home/assets/motion/akira-motion.mp4" type="video/mp4">
+            你的浏览器不支持内嵌视频播放。
+          </video>
+        </div>
+        <figcaption class="motion-caption"><span>晶 · Motion</span><div class="motion-tools"><button class="icon-button" id="motionExpand" title="放大观看" aria-label="放大观看"><i data-lucide="expand" aria-hidden="true"></i></button></div></figcaption>
+      </figure>
+    </section>
+
+    <section class="works-section" id="works" aria-labelledby="worksTitle">
+      <div class="wrap section-heading"><p class="section-number">04 / COLLECTION</p><h2 id="worksTitle">模型总览</h2></div>
+      <div class="wrap work-status"><span>晶 / 角色作品</span><a href="/models/">返回模型总览<i data-lucide="arrow-up-left" aria-hidden="true"></i></a></div>
+    </section>
+
+    <section class="contact-section wrap" aria-labelledby="contactTitle"><p>COMMISSION</p><h2 id="contactTitle">让你的角色，走出画面。</h2><a href="https://vgen.co/DongyunMegumi" target="_blank" rel="noopener">联系委托<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></section>
+  </main>
+
+  <footer class="site-footer wrap"><a href="/" class="footer-brand">東雲 MEGUMI</a><span>© 2026 Megumi</span><a href="https://x.com/DongyunMegumi" target="_blank" rel="noopener">X / Twitter<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer>
+
+  <dialog id="referenceDialog" aria-label="晶 完整原画"><button class="icon-button close-dialog" id="closeReference" title="关闭原画" aria-label="关闭原画"><i data-lucide="x" aria-hidden="true"></i></button><img id="referenceLarge" data-large="/home/assets/large/akira-concept-large.png" alt="晶角色原画"><p>晶 · Character reference</p></dialog>
+
+  <dialog id="imageDialog" aria-label="放大查看细节图"><button class="icon-button close-dialog" id="closeImage" title="关闭" aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button><img id="imageLarge" alt=""><p id="imageCaption"></p></dialog>
+
+  <dialog id="motionVideoDialog" aria-label="晶 动态展示放大"><button class="icon-button close-dialog" id="closeMotionVideo" title="关闭" aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button><video id="motionVideoLarge" controls muted loop playsinline></video><p>晶 · Motion</p></dialog>
+
+  <script>
+    const dialog = document.getElementById('referenceDialog');
+    const referenceLarge = document.getElementById('referenceLarge');
+    // 高清图只在点击时才请求，页面本身不加载。
+    document.getElementById('openReference').addEventListener('click', () => {
+      if (!referenceLarge.getAttribute('src')) referenceLarge.setAttribute('src', referenceLarge.dataset.large);
+      dialog.showModal();
+    });
+    document.getElementById('closeReference').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+
+    const imageDialog = document.getElementById('imageDialog');
+    const imageLarge = document.getElementById('imageLarge');
+    document.querySelectorAll('.detail-item[data-large]').forEach((figure) => {
+      figure.querySelector('.detail-picture').addEventListener('click', () => {
+        imageLarge.setAttribute('src', figure.dataset.large);
+        document.getElementById('imageCaption').textContent = figure.dataset.caption || '';
+        imageDialog.showModal();
+      });
+    });
+    document.getElementById('closeImage').addEventListener('click', () => imageDialog.close());
+    imageDialog.addEventListener('click', (event) => { if (event.target === imageDialog) imageDialog.close(); });
+
+    // 放大观看用 dialog 而不是全屏：inline 视频 preload=none，全屏时容易只停在封面帧。
+    const motionVideo = document.getElementById('motionVideo');
+    const motionDialog = document.getElementById('motionVideoDialog');
+    const motionLarge = document.getElementById('motionVideoLarge');
+    const motionSource = motionVideo.querySelector('source').getAttribute('src');
+    document.getElementById('motionExpand').addEventListener('click', () => {
+      if (!motionLarge.getAttribute('src')) motionLarge.setAttribute('src', motionSource);
+      motionDialog.showModal();
+      motionLarge.currentTime = 0;
+      motionLarge.play().catch(() => {});
+    });
+    document.getElementById('closeMotionVideo').addEventListener('click', () => motionDialog.close());
+    motionDialog.addEventListener('close', () => motionLarge.pause());
+    motionDialog.addEventListener('click', (event) => { if (event.target === motionDialog) motionDialog.close(); });
+    // 页面内播放器首次点击时补上进度条时间，避免只有 poster 帧。
+    motionVideo.addEventListener('play', () => {}, { once: true });
+  </script>
+</body>
+</html>

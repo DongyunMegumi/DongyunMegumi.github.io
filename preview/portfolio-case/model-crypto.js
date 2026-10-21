@@ -25,7 +25,7 @@ export async function decryptModel(data, config) {
 
 export async function loadEncryptedModel(config, onProgress) {
   const url = new URL(config.url, location.href);
-  if (url.origin !== location.origin || !/^\/asset\/sumi-display\.[a-f0-9]{16}\.enc$/.test(url.pathname)) {
+  if (url.origin !== location.origin || !/^\/asset\/[a-z0-9-]+-display\.[a-f0-9]{16}\.enc$/.test(url.pathname)) {
     throw new Error('Invalid encrypted model URL.');
   }
   const response = await fetch(url, { cache: 'no-cache' });

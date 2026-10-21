@@ -69,8 +69,8 @@ export function setupModelCollection() {
           type === "vtuber"
             ? "01 VTuber"
             : type === "game"
-              ? "03 游戏模型制作计划"
-              : "01 VTuber / 03 游戏模型制作计划";
+              ? "05 游戏模型"
+              : "01 VTuber / 05 游戏模型";
         rail.scrollTo({ left: 0, behavior: "instant" });
         update();
         collection.dispatchEvent(

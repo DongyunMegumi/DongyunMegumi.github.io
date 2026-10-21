@@ -110,7 +110,7 @@ h2 { font-size: 28px; font-weight: 400; line-height: 1.5; margin: 0; }
 .model-details summary { min-height: 55px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; list-style: none; }
 .model-details summary::-webkit-details-marker { display: none; }
 .model-details[open] summary svg { transform: rotate(45deg); }
-.model-details dl { display: grid; grid-template-columns: repeat(4,1fr); margin: 0 0 22px; gap: 20px; }
+.model-details dl { display: grid; grid-template-columns: repeat(5,1fr); margin: 0 0 22px; gap: 20px; }
 .model-details dt { color: var(--muted); font-size: 10px; }
 .model-details dd { margin: 8px 0 0; font-size: 13px; }
 .motion-section { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; padding-block: 48px 64px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }

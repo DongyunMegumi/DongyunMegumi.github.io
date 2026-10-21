@@ -1,68 +1,61 @@
 {
-  "savedAt": 1788087104522,
+  "savedAt": 1792594695064,
   "characters": [
     {
       "id": 0,
-      "nameJp": "キャラクター01",
-      "nameRomaji": "CHARACTER 01",
-      "quote": "ここに台詞を入力してください",
+      "nameJp": "怪盗少女",
+      "nameRomaji": "KAITOU SHOUJO",
+      "quote": "偏写实 PBR × NPR",
       "tags": [
         "3D Model",
-        "Next-Gen"
+        "PBR + NPR",
+        "AI 辅助制作",
+        "Unity"
       ],
-      "desc": "角色设计理念与特点描述。可填写角色的创作背景、设计亮点和制作心得。",
-      "story": "在此处填写角色的背景故事或设计说明。",
-      "renders": [],
-      "wires": [],
+      "desc": "基于原画参考完成的整角色 3D 制作，覆盖建模、UV、贴图与材质，并在 Unity 中逐视角打灯渲染。材质走偏写实 PBR 与 NPR 混合路线，贴图按身体、头发、面部拆成 11 张统一管理。",
+      "story": "三角面 100,575，顶点 53,249，UV 4 套分开制作（身体 / 服装 / 面部 / 头发）。四视图以 8K 输出并拼接为 17280×7680，同时保留白模与布线版本用于核对造型体块与面数分配。贴图制作与渲染环节引入了 AI 辅助流程。",
+      "renders": [
+        "assets/images/portfolio/kaito-views.jpg",
+        "assets/images/portfolio/kaito-clay.jpg"
+      ],
+      "wires": [
+        "assets/images/portfolio/kaito-wire.jpg"
+      ],
       "tech": {
-        "poly": "12,580",
-        "verts": "6,290",
-        "tool": "Blender / ZBrush",
-        "style": "二次元 / 卡通"
+        "poly": "100,575 tris",
+        "verts": "53,249",
+        "tool": "Blender / Unity",
+        "style": "偏写实 PBR + NPR"
       },
-      "mainImg": "assets/images/display/char-01-cutout.png"
+      "mainImg": "assets/images/portfolio/kaito-main.jpg",
+      "credit": "東雲 Megumi"
     },
     {
       "id": 1,
-      "nameJp": "キャラクター02",
-      "nameRomaji": "CHARACTER 02",
-      "quote": "ここに台詞を入力してください",
+      "nameJp": "晶",
+      "nameRomaji": "AKIRA",
+      "quote": "二次元卡通渲染",
       "tags": [
         "3D Model",
-        "Realistic"
+        "NPR Toon",
+        "Blender"
       ],
-      "desc": "角色设计理念与特点描述。可填写角色的创作背景、设计亮点和制作心得。",
-      "story": "在此处填写角色的背景故事或设计说明。",
-      "renders": [],
-      "wires": [],
-      "tech": {
-        "poly": "15,200",
-        "verts": "7,600",
-        "tool": "Maya / ZBrush",
-        "style": "写实 / 影视级"
-      },
-      "mainImg": "assets/images/display/char-02-cutout.png"
-    },
-    {
-      "id": 2,
-      "nameJp": "キャラクター03",
-      "nameRomaji": "CHARACTER 03",
-      "quote": "ここに台詞を入力してください",
-      "tags": [
-        "3D Model",
-        "Stylized"
+      "desc": "《公主连结》角色设定的 3D 制作，二次元卡通渲染方向。建模、UV、贴图与 NPR 材质均在 Blender 内完成，贴图按材质球拆分为衣服、外套、头发、面部四组共 17 张，含 MatCap 与面部 SDF。",
+      "story": "三角面 40,948，UV 按身体 / 服装 / 头发 / 面部独立拆分，贴图源 2048，Blender 5.2 导出。四视图、白模与线框并排展示，用于核对二次元风格的形体一致性与布线密度。",
+      "renders": [
+        "assets/images/portfolio/akira-views.jpg",
+        "assets/images/portfolio/akira-clay.jpg"
       ],
-      "desc": "角色设计理念与特点描述。可填写角色的创作背景、设计亮点和制作心得。",
-      "story": "在此处填写角色的背景故事或设计说明。",
-      "renders": [],
-      "wires": [],
+      "wires": [
+        "assets/images/portfolio/akira-wire.jpg"
+      ],
       "tech": {
-        "poly": "10,800",
-        "verts": "5,400",
-        "tool": "Blender / Substance",
-        "style": "风格化"
+        "poly": "40,948 tris",
+        "tool": "Blender 5.2",
+        "style": "二次元卡通渲染"
       },
-      "mainImg": "assets/images/char-03.png"
+      "mainImg": "assets/images/portfolio/akira-main.jpg",
+      "credit": "東雲 Megumi"
     }
   ]
 }

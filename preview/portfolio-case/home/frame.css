@@ -410,6 +410,77 @@ html.intro-pending {
   font: 300 12px var(--latin);
   color: var(--muted);
 }
+
+/* 首页精选作品：面试官一进首页就能看到两个完整作品 */
+.works .work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.work-card {
+  display: block;
+  position: relative;
+  color: var(--paper);
+  text-decoration: none;
+}
+.work-card-art {
+  overflow: hidden;
+  background: #d9dce7;
+  aspect-ratio: 3 / 4;
+}
+.work-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 10%;
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.work-card:hover .work-card-art img,
+.work-card:focus-visible .work-card-art img {
+  transform: scale(1.045);
+}
+.work-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+}
+.work-card-meta h3 {
+  margin: 0;
+  font: 300 15px/1.5 var(--sans);
+}
+.work-card-meta h3 span {
+  margin-left: 10px;
+  font: 11px/1 var(--latin);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.work-card-meta p {
+  margin: 0;
+  font: 11px/1.6 var(--sans);
+  color: var(--muted);
+}
+.work-card > svg {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 16px;
+  color: #f4f2f7;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.work-card:hover > svg,
+.work-card:focus-visible > svg {
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .works .work-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
 .frame-section.journal {
   margin-top: -20px;
   padding-bottom: 52px;
