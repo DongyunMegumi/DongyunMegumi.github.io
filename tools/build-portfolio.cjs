@@ -38,6 +38,7 @@ const pages = {
   'models/kaitou-shoujo/index.html': 'models/kaitou-shoujo.html',
   'models/akira/index.html': 'models/akira.html',
   'commission/index.html': 'commission/index.html',
+  'commission/apply/index.html': 'commission/apply/index.html',
   'news/index.html': 'home/news.html',
   'about/index.html': 'home/about.html',
   'archive/index.html': 'home/archive.html',
@@ -72,7 +73,7 @@ const files = [
   'home/fonts/jost.woff2', 'home/fonts/noto-sans-jp.woff2', 'home/fonts/noto-sans-sc.woff2',
   'models/style.css', 'models/models.js', 'models/collection.js', 'models/case.css',
   'models/nameplate-top.svg', 'models/nameplate-bottom.svg', 'models/portrait-panel.svg', 'models/portrait-art-mask.svg',
-  'commission/style.css', 'commission/commission.js'
+  'commission/style.css', 'commission/commission.js', 'commission/apply/apply.js'
 ];
 for (const file of files) write(file, fs.readFileSync(path.join(preview, file)));
 
