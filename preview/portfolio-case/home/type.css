@@ -21,11 +21,16 @@
 }
 :root {
   --sans:
-    "Noto Sans JP", "Noto Sans SC", "Noto Sans", YuGothic, "Yu Gothic Medium",
-    "Hiragino Kaku Gothic ProN", Meiryo, "Microsoft YaHei", sans-serif;
+    "PingFang SC", "Microsoft YaHei UI", "Yu Gothic UI",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
   --latin: "Jost", var(--sans);
   --serif: var(--sans);
   --mono: var(--latin);
+}
+html[lang="ja"] {
+  --sans:
+    "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo",
+    "Microsoft YaHei UI", sans-serif;
 }
 body {
   font-family: var(--sans);
@@ -38,14 +43,11 @@ textarea {
 }
 .desktop-nav,
 .entry-nav,
-.frame-section-label h2,
 .frame-footer nav,
 .micro-label,
 .project-type,
 .breadcrumb,
 .article-meta,
-.title-row h1,
-.models-page .models-title h1,
 .models-page .portrait-name,
 .models-page .process-entry h3,
 .models-page .sample-dialog h2,
@@ -53,6 +55,14 @@ textarea {
 .about-name span {
   font-family: var(--latin);
   font-weight: 300;
+}
+.frame-section-label h2,
+.title-row h1,
+.models-page .models-title h1,
+.page-main h1,
+.order-title h1 {
+  font-family: var(--latin);
+  font-weight: 400;
 }
 code,
 pre,
@@ -152,4 +162,59 @@ kbd {
 }
 .article-page .brand-image {
   width: 180px;
+}
+
+/* 全站统一按键与链接触感交互 */
+:where(.text-link, .hero-link, .notice-apply-link) {
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.text-link, .hero-link, .notice-apply-link) svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.text-link, .hero-link, .notice-apply-link):hover svg {
+  transform: translate(3px, -3px);
+}
+:where(.text-link, .hero-link, .notice-apply-link):active {
+  transform: translateY(1px);
+}
+
+:where(.desktop-nav a, .page-header nav a, .order-header nav a, .models-page .site-header nav a) {
+  position: relative;
+  transition: color 0.2s ease, transform 0.18s ease;
+}
+:where(.desktop-nav a, .page-header nav a, .order-header nav a, .models-page .site-header nav a):active {
+  transform: translateY(1px);
+}
+
+:where(.icon-button, .rail-controls button) {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+:where(.icon-button, .rail-controls button):not(:disabled):hover {
+  transform: translateY(-1px) scale(1.06);
+}
+:where(.icon-button, .rail-controls button):not(:disabled):active {
+  transform: scale(0.92);
+}
+
+@keyframes quote-pop {
+  0% { transform: scale(1); color: #2f343b; }
+  45% { transform: scale(1.06); color: #876572; }
+  100% { transform: scale(1); color: #2f343b; }
+}
+@keyframes details-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > div,
+details[open] > dl {
+  animation: details-reveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.text-link, .hero-link, .notice-apply-link, .icon-button, .rail-controls button) {
+    transition: none;
+  }
+  details[open] > div,
+  details[open] > dl {
+    animation: none;
+  }
 }

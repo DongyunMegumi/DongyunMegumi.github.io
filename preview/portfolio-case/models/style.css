@@ -23,9 +23,17 @@
 }
 .collection-filters button {
   padding: 12px 18px;
-  font: 400 12px var(--sans);
+  font: 400 12.5px var(--sans);
   border-bottom: 2px solid transparent;
   min-height: 44px;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
+}
+.collection-filters button:hover {
+  color: var(--model-accent);
+  background: #ffffff0a;
+}
+.collection-filters button:active {
+  transform: scale(0.96);
 }
 .collection-filters button[aria-pressed="true"] {
   color: var(--model-accent);
@@ -44,13 +52,17 @@
 }
 .models-page .site-header {
   position: relative;
-  height: 95px;
+  height: 88px;
+}
+.models-page .site-header .brand-image {
+  width: 180px;
 }
 .models-page .site-header nav {
   display: flex;
   align-items: center;
-  gap: 30px;
-  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 28px;
+  font: 300 14px var(--latin);
 }
 .models-page .site-header nav a {
   display: inline-flex;
@@ -116,9 +128,7 @@
   text-align: center;
 }
 .models-title h1 {
-  font:
-    400 76px/1.15 Georgia,
-    serif;
+  font: 400 64px/1.08 var(--latin);
   color: #ddf4ed;
   margin: 0 0 10px;
 }

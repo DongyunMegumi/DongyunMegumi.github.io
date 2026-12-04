@@ -1,4 +1,5 @@
 import { prepareBrand } from "/home/brand.js";
+import { copyToClipboard } from "/home/clipboard.js";
 
 prepareBrand();
 window.lucide?.createIcons();
@@ -6,6 +7,19 @@ window.addEventListener("load", () => window.lucide?.createIcons(), { once: true
 
 const I18N = {
   en: {
+    pageTitle: "Direct Application | 東雲 Megumi",
+    brandHome: "東雲 Megumi Home",
+    siteNav: "Site navigation",
+    language: "Language",
+    namePlaceholder: "e.g. Akira (@akira_vt)",
+    startPlaceholder: "e.g. Ready now / January 2027",
+    notesPlaceholder: "Target app, preferred shading style, extra outfits, or questions...",
+    decreaseExpressions: "Decrease expressions",
+    expressionCount: "Custom expression count",
+    increaseExpressions: "Increase expressions",
+    copyingMsg: "Copying...",
+    copyFailedMsg: "Copy failed. Select the text below and copy it manually.",
+    manualCopyLabel: "Text to copy manually",
     skip: "Skip to booking form",
     navHome: "Home",
     navModels: "Models",
@@ -79,6 +93,19 @@ const I18N = {
     emailSubject: "[3D VTuber Direct Commission Inquiry]"
   },
   ja: {
+    pageTitle: "直接ご依頼フォーム | 東雲 Megumi",
+    brandHome: "東雲 Megumi ホーム",
+    siteNav: "サイトナビゲーション",
+    language: "表示言語",
+    namePlaceholder: "例：晶（@akira_vt）",
+    startPlaceholder: "例：資料提出可能 / 2027年1月希望",
+    notesPlaceholder: "使用予定のアプリ、塗りの好み、追加衣装、ご質問など",
+    decreaseExpressions: "追加表情を減らす",
+    expressionCount: "追加表情の数",
+    increaseExpressions: "追加表情を増やす",
+    copyingMsg: "コピー中…",
+    copyFailedMsg: "コピーできませんでした。下のテキストを選択して手動でコピーしてください。",
+    manualCopyLabel: "手動コピー用テキスト",
     skip: "予約フォームへ移動",
     navHome: "ホーム",
     navModels: "作品一覧",
@@ -142,7 +169,7 @@ const I18N = {
     footerModels: "作品一覧",
     copiedMsg: "コピーしました！dongyunmegumi@gmail.com 宛てのメールに貼り付けてお送りください。",
     copiedEmailMsg: "メールアドレス（dongyunmegumi@gmail.com）をコピーしました！",
-    mailtoToast: "内容をコピーしてメールアプリを起動しました。開かない場合は上の「Gmail（ブラウザ版）」またはメールコピーをご利用ください。",
+    mailtoToast: "内容をコピーしました。メールアプリの起動を試みます。開かない場合は「Gmail（ブラウザ版）」をご利用ください。",
     tlHP: "制作期間目安：着手から約6〜8週間（約1.5〜2ヶ月）",
     tlGR: "制作期間目安：着手から約2ヶ月〜（8〜10週間）",
     tlRush: "制作期間目安：2〜3週間（お急ぎ便・要事前確認）",
@@ -152,6 +179,19 @@ const I18N = {
     emailSubject: "[3D VTuber 直接制作のご相談]"
   },
   zh: {
+    pageTitle: "直接委托申请 | 東雲 Megumi",
+    brandHome: "東雲 Megumi 首页",
+    siteNav: "站点导航",
+    language: "显示语言",
+    namePlaceholder: "例如：晶（@akira_vt）",
+    startPlaceholder: "例如：资料已备齐 / 希望于 2027 年 1 月开工",
+    notesPlaceholder: "使用软件、偏好渲染风格、额外服装需求或其他问题…",
+    decreaseExpressions: "减少额外表情",
+    expressionCount: "额外表情数量",
+    increaseExpressions: "增加额外表情",
+    copyingMsg: "正在复制…",
+    copyFailedMsg: "复制失败，请选择下方文本并手动复制。",
+    manualCopyLabel: "可手动复制的内容",
     skip: "跳到预约表单",
     navHome: "首页",
     navModels: "模型总览",
@@ -247,10 +287,17 @@ const form = document.getElementById("bookingForm");
 const exprInput = document.getElementById("exprCount");
 const dialog = document.getElementById("contractDialog");
 const feedback = document.getElementById("copyFeedback");
+const manualCopyBlock = document.getElementById("manualCopyBlock");
+const manualCopyText = document.getElementById("manualCopyText");
+let copyRequest = 0;
 
 function detectInitialLang() {
   const param = new URLSearchParams(location.search).get("lang");
   if (param && I18N[param]) return param;
+  try {
+    const saved = localStorage.getItem("megumi-commission-lang");
+    if (saved && I18N[saved]) return saved;
+  } catch {}
   const nav = (navigator.language || "").toLowerCase();
   if (nav.startsWith("ja")) return "ja";
   if (nav.startsWith("zh")) return "zh";
@@ -356,37 +403,100 @@ function formatSummaryText(q) {
   const methodName = q.payMethod === "paypal" ? t.methodWire : t.methodWise;
 
   const itemLines = q.lines.map((l) => `- ${l.label}: ${l.value}`).join("\n");
-  const msLines = q.milestones.map((m) => `- ${m.label}: ${m.amount}`).join("\n");
+  const msLines = q.milestones.map((m) => `- ${m.label}: ${m.amount} USD`).join("\n");
+
+  const labels = currentLang === "zh" ? {
+    client: "委托人 / 主播名",
+    email: "联系邮箱",
+    start: "预计提供资料 / 开工时间",
+    ref: "设定图链接",
+    notSet: "（暂未填写）",
+    flexible: "（协商确定）",
+    attachEmail: "（将在发送邮件时附带图片/PSD）",
+    secQuote: "--- 选择项目与报价明细 ---",
+    fmt: "主交付格式",
+    lic: "授权范围",
+    priv: "保密与公开",
+    method: "转账方式",
+    total: "预估总价",
+    secPay: "--- 分期付款节点 ---",
+    notes: "风格偏好 / 补充说明",
+    none: "（无）"
+  } : currentLang === "ja" ? {
+    client: "お名前 / 活動名",
+    email: "メールアドレス",
+    start: "ご希望の資料提出 / 着手時期",
+    ref: "設定資料リンク",
+    notSet: "（未記入）",
+    flexible: "（要相談）",
+    attachEmail: "（メールに画像を添付予定）",
+    secQuote: "--- ご選択内容とお見積り内訳 ---",
+    fmt: "基本納品フォーマット",
+    lic: "商用利用範囲",
+    priv: "公開設定",
+    method: "送金方法",
+    total: "概算合計金額",
+    secPay: "--- お支払いスケジュール ---",
+    notes: "ご要望・ご質問など",
+    none: "（なし）"
+  } : {
+    client: "Client Name / Handle",
+    email: "Client Email",
+    start: "Preferred Start / Ref Date",
+    ref: "Reference Sheet Link",
+    notSet: "(Not provided yet)",
+    flexible: "(Flexible)",
+    attachEmail: "(Will attach PNG/JPG/PSD to this email)",
+    secQuote: "--- Selection & Quote Breakdown ---",
+    fmt: "Primary Format",
+    lic: "License",
+    priv: "Privacy",
+    method: "Transfer Method",
+    total: "Estimated Total",
+    secPay: "--- Payment Schedule ---",
+    notes: "Notes / Style Preferences",
+    none: "(None)"
+  };
 
   return [
     `${t.emailSubject} ${q.clientName || ""}`.trim(),
     ``,
-    `Client Name / Handle: ${q.clientName || "(Not provided yet)"}`,
-    `Client Email: ${q.clientEmail || "(Not provided yet)"}`,
-    `Preferred Start / Ref Date: ${q.targetStart || "(Flexible)"}`,
-    `Reference Sheet Link: ${q.refLink || "(Will attach PNG/JPG/PSD to this email)"}`,
+    `${labels.client}: ${q.clientName || labels.notSet}`,
+    `${labels.email}: ${q.clientEmail || labels.notSet}`,
+    `${labels.start}: ${q.targetStart || labels.flexible}`,
+    `${labels.ref}: ${q.refLink || labels.attachEmail}`,
     ``,
-    `--- Selection & Quote Breakdown ---`,
-    `Primary Format: ${fmtName}`,
-    `License: ${licName}`,
-    `Privacy: ${privName}`,
-    `Transfer Method: ${methodName}`,
+    labels.secQuote,
+    `${labels.fmt}: ${fmtName}`,
+    `${labels.lic}: ${licName}`,
+    `${labels.priv}: ${privName}`,
+    `${labels.method}: ${methodName}`,
     itemLines,
-    `Estimated Total: ${money(q.total, q.hasPlus)} USD`,
+    `${labels.total}: ${money(q.total, q.hasPlus)} USD`,
     q.timeline,
     ``,
-    `--- Payment Schedule ---`,
+    labels.secPay,
     msLines,
     ``,
-    `Notes / Style Preferences:`,
-    q.clientNotes || "(None)"
+    `${labels.notes}:`,
+    q.clientNotes || labels.none
   ].join("\n");
 }
+
+let lastQuoteText = "";
 
 function renderQuote() {
   const q = computeQuote();
   const t = I18N[currentLang];
-  document.getElementById("quoteTotal").textContent = `${money(q.total, q.hasPlus)} USD`;
+  const quoteTotalEl = document.getElementById("quoteTotal");
+  const nextQuoteText = `${money(q.total, q.hasPlus)} USD`;
+  quoteTotalEl.textContent = nextQuoteText;
+  if (lastQuoteText && lastQuoteText !== nextQuoteText) {
+    quoteTotalEl.classList.remove("is-updated");
+    void quoteTotalEl.offsetWidth;
+    quoteTotalEl.classList.add("is-updated");
+  }
+  lastQuoteText = nextQuoteText;
   document.getElementById("quoteTimeline").textContent = q.timeline;
 
   document.getElementById("quoteBreakdown").innerHTML = q.lines
@@ -412,6 +522,58 @@ function buildContractHtml(q) {
   const msRows = q.milestones
     .map((m) => `<tr><td>${escapeHtml(m.label)}</td><td>${escapeHtml(m.amount)} USD</td></tr>`)
     .join("");
+
+  if (currentLang === "zh") {
+    return `
+      <h2>3D VTUBER 模型委托制作协议（直约电子合同）</h2>
+      <p><strong>日期：</strong>${today} &nbsp;|&nbsp; <strong>制作方：</strong>東雲 Megumi (<code>dongyunmegumi@gmail.com</code> · <code>x.com/DongyunMegumi</code>)<br/>
+      <strong>委托方：</strong>${escapeHtml(q.clientName || "____________________")} &nbsp;|&nbsp; <strong>委托方邮箱：</strong>${escapeHtml(q.clientEmail || "____________________")}</p>
+      <h3>1. 制作范围与预估报价</h3>
+      <p><strong>主交付格式：</strong>${q.format === "vrm" ? "VRM (Warudo / VSeeFace / 3tene)" : "VRChat (Unitypackage + FBX)"}<br/>
+      <strong>期望开工时间：</strong>${escapeHtml(q.targetStart || "看到三视图后确认")} &nbsp;|&nbsp; <strong>${escapeHtml(q.timeline)}</strong><br/>
+      <strong>设定资料链接：</strong>${escapeHtml(q.refLink || "随邮件附件提供")}</p>
+      <table><thead><tr><th>项目</th><th>金额 (USD)</th></tr></thead><tbody>${rows}<tr><th>预估总价（收到三视图后最终确认）</th><th>${money(q.total, q.hasPlus)} USD</th></tr></tbody></table>
+      <h3>2. 分期付款节点与转账方式</h3>
+      <p><strong>付款方式：</strong>${escapeHtml(q.payMethod === "paypal" ? t.methodWire : t.methodWise)}（收款账户将在合同确认后单独提供）。</p>
+      <table><thead><tr><th>阶段</th><th>金额 (USD)</th></tr></thead><tbody>${msRows}</tbody></table>
+      <p>收到对应阶段款项后启动该阶段制作；已进入制作阶段的款项不予退还。若因制作方原因中止，未开始阶段的已付款项全额退还。</p>
+      <h3>3. 修改、版权授权与保密约定</h3>
+      <ul>
+        <li><strong>修改范围：</strong>在白膜、贴图与最终调试节点包含合理修改（不包含推翻重做或新增服装设计）；交付后 7 日内免费修复漏绑定或物理问题。</li>
+        <li><strong>版权与署名：</strong>制作方保留模型原始著作权及署名权（<code>@DongyunMegumi</code>）。委托方获得专属、不可转让的个人及盈利数字内容（直播/YouTube/TikTok LIVE/MV）使用权，无额外费用。${q.license === "merch" ? "已包含商业周边衍生品授权（+100%）。" : "实体或数字周边售卖需另加 +100% 商用周边授权。"}严禁转售或再分发模型文件。</li>
+        <li><strong>保密选项：</strong>${q.privacy === "nda" ? "永久保密协议 NDA（+15%）：制作方不得在公开作品集展示本模型。" : q.privacy === "debut" ? "正式 3D 出道前保密（$0）：制作方在委托方正式 3D 出道前不公开过程与成品。" : "制作方可在署名委托方的前提下展示制作过程与成品。"}</li>
+      </ul>
+      <div class="contract-sigs">
+        <div class="contract-sig-box"><strong>制作方签章与日期：</strong><br/><br/>東雲 Megumi / ${today}</div>
+        <div class="contract-sig-box"><strong>委托方签字与日期：</strong><br/><br/>___________________________ / ____-__-__</div>
+      </div>`;
+  }
+
+  if (currentLang === "ja") {
+    return `
+      <h2>3D VTuberモデル制作業務委託契約書（ダイレクト契約）</h2>
+      <p><strong>作成日：</strong>${today} &nbsp;|&nbsp; <strong>制作者（乙）：</strong>東雲 Megumi (<code>dongyunmegumi@gmail.com</code> · <code>x.com/DongyunMegumi</code>)<br/>
+      <strong>ご依頼者（甲）：</strong>${escapeHtml(q.clientName || "____________________")} &nbsp;|&nbsp; <strong>メール：</strong>${escapeHtml(q.clientEmail || "____________________")}</p>
+      <h3>1. 制作内容および概算お見積り</h3>
+      <p><strong>基本納品フォーマット：</strong>${q.format === "vrm" ? "VRM (Warudo / VSeeFace / 3tene)" : "VRChat (Unitypackage + FBX)"}<br/>
+      <strong>ご希望着手時期：</strong>${escapeHtml(q.targetStart || "資料拝見後に確定")} &nbsp;|&nbsp; <strong>${escapeHtml(q.timeline)}</strong><br/>
+      <strong>設定資料URL：</strong>${escapeHtml(q.refLink || "メール添付")}</p>
+      <table><thead><tr><th>項目</th><th>金額 (USD)</th></tr></thead><tbody>${rows}<tr><th>概算合計（三面図確認後に確定）</th><th>${money(q.total, q.hasPlus)} USD</th></tr></tbody></table>
+      <h3>2. お支払いスケジュール・送金方法</h3>
+      <p><strong>送金方法：</strong>${escapeHtml(q.payMethod === "paypal" ? t.methodWire : t.methodWise)}（振込先詳細は合意後に別途ご案内します）。</p>
+      <table><thead><tr><th>マイルストーン</th><th>金額 (USD)</th></tr></thead><tbody>${msRows}</tbody></table>
+      <p>各工程の着金確認後に作業を開始します。着手済み工程のご返金はできません。乙の都合により中止する場合、未着手工程分は全額返金いたします。</p>
+      <h3>3. 修正・著作権・機密保持</h3>
+      <ul>
+        <li><strong>修正対応：</strong>各チェックポイントにて合理的な範囲の修正を行います（大幅な仕様変更・新規衣装追加は別途見積り）。納品後 7 日以内の不具合は無償修正します。</li>
+        <li><strong>著作権・利用許諾：</strong>モデルの原著作権は乙に帰属します（クレジット表記：<code>@DongyunMegumi</code>）。甲には譲渡不可の独占利用権（個人利用・収益化配信・YouTube・TikTok LIVE・MV 等、追加料金 $0）を付与します。${q.license === "merch" ? "グッズ等マーチャンダイジング権（+100%）を含みます。" : "グッズ販売には別途 +100% ライセンスが必要です。"}データの再配布・転売は厳禁です。</li>
+        <li><strong>公開設定：</strong>${q.privacy === "nda" ? "永久非公開 NDA（+15%）：乙は本モデルをポートフォリオ等に公開しません。" : q.privacy === "debut" ? "正式 3D デビューまで非公開（$0）：甲の正式デビューまで乙は進捗・完成品を公開しません。" : "乙は甲をクレジットした上で進捗・完成品を実績として公開できるものとします。"}</li>
+      </ul>
+      <div class="contract-sigs">
+        <div class="contract-sig-box"><strong>制作者（乙）署名・日付：</strong><br/><br/>東雲 Megumi / ${today}</div>
+        <div class="contract-sig-box"><strong>ご依頼者（甲）署名・日付：</strong><br/><br/>___________________________ / ____-__-__</div>
+      </div>`;
+  }
 
   return `
     <h2>3D VTUBER MODEL COMMISSION AGREEMENT (DIRECT BOOKING)</h2>
@@ -456,13 +618,30 @@ function buildContractHtml(q) {
 function applyLanguage(lang) {
   currentLang = I18N[lang] ? lang : "en";
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang === "ja" ? "ja" : "en";
+  try {
+    localStorage.setItem("megumi-commission-lang", currentLang);
+  } catch {}
   document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.langBtn === currentLang));
   });
   const dict = I18N[currentLang];
+  document.title = dict.pageTitle;
+  copyRequest++;
+  feedback.textContent = "";
+  manualCopyBlock.hidden = true;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  for (const attribute of ["placeholder", "aria-label"]) {
+    document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((el) => {
+      const key = el.getAttribute(`data-i18n-${attribute}`);
+      if (dict[key] !== undefined) el.setAttribute(attribute, dict[key]);
+    });
+  }
+  document.querySelectorAll('a[href^="/commission/"]').forEach((link) => {
+    if (link.getAttribute("href").startsWith("/commission/apply")) return;
+    link.href = `/commission/?lang=${currentLang}`;
   });
   renderQuote();
 }
@@ -472,27 +651,18 @@ function escapeHtml(str) {
 }
 
 async function copyText(text, successMsg) {
-  feedback.textContent = successMsg;
-  try {
-    if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-  } catch {
-    // Fallback below for non-HTTPS or restricted webviews
+  const request = ++copyRequest;
+  feedback.textContent = I18N[currentLang].copyingMsg;
+  manualCopyBlock.hidden = true;
+  const copied = await copyToClipboard(text);
+  if (request !== copyRequest) return;
+  feedback.textContent = copied ? successMsg : I18N[currentLang].copyFailedMsg;
+  if (!copied) {
+    manualCopyText.value = text;
+    manualCopyBlock.hidden = false;
+    manualCopyText.focus({ preventScroll: true });
+    manualCopyText.select();
   }
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-  } catch {
-    // Feedback message already prompts user with explicit details
-  }
-  ta.remove();
 }
 
 document.querySelectorAll("[data-lang-btn]").forEach((btn) => {

@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#f4f4f4" />
     <title>委托说明 | 東雲 Megumi</title>
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
     <link rel="stylesheet" href="/home/style.css" />
     <link rel="stylesheet" href="/home/brand.css" />
     <link rel="stylesheet" href="/commission/style.css" />
@@ -14,7 +15,7 @@
     <script type="module" src="/commission/commission.js"></script>
   </head>
   <body class="order-page">
-    <a class="skip-link" href="#service">跳到委托说明</a>
+    <a class="skip-link" href="#service" data-i18n="skip">跳到委托说明</a>
     <header class="site-header order-header">
       <a class="brand-logo" href="/" aria-label="東雲 Megumi 首页"
         ><img
@@ -25,159 +26,172 @@
           width="2076"
           height="758"
       /></a>
-      <nav aria-label="委托导航">
-        <a href="/">首页</a><a href="/models/">模型总览</a
-        ><a href="/commission/" aria-current="page">委托说明</a>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="站点导航">
+          <a href="/models/">MODELS</a
+          ><a href="/news/">NEWS</a
+          ><a href="/about/">ABOUT</a
+          ><a href="/archive/">ARCHIVE</a
+          ><a href="/commission/" aria-current="page">CONTACT</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </header>
     <main class="order-main">
-      <p class="breadcrumb"><a href="/">首页</a><span>/</span>委托说明</p>
+      <p class="breadcrumb"><a href="/" data-i18n="navHome">首页</a><span>/</span><span data-i18n="breadcrumb">委托说明</span></p>
       <div class="order-title">
         <h1>ORDER</h1>
-        <p>3D 角色制作 / 委托说明</p>
+        <p data-i18n="heroSub">3D 角色制作 / 委托说明与报价</p>
       </div>
-      <p class="draft-notice">
-        现行正式接单说明：支持通过 VGen 平台下单，或通过本页底部的「直接委托申请」生成报价单后发邮件签约与跨境转账。
-      </p>
+      <div class="draft-notice">
+        <span data-i18n="noticeText">现行正式接单说明：支持通过 VGen 平台下单，或通过「直接委托申请」生成报价单后发邮件签约与跨境转账。</span>
+        <a class="notice-apply-link" id="topApplyLink" href="/commission/apply/" data-i18n="noticeApply">直接委托报价表单 →</a>
+      </div>
       <div class="order-layout">
         <aside class="order-index">
           <nav aria-label="委托说明目录">
-            <a href="#service">01 / 制作内容</a
-            ><a href="#options">02 / 追加项目</a
-            ><a href="#process">03 / 委托流程</a
-            ><a href="#materials">04 / 准备资料</a
-            ><a href="#terms">05 / 服务条款</a
-            ><a href="#inquiry">06 / 联系委托</a>
+            <a href="#service" data-i18n="idxService">01 / 制作内容与报价</a
+            ><a href="#options" data-i18n="idxOptions">02 / 追加项目</a
+            ><a href="#process" data-i18n="idxProcess">03 / 委托流程</a
+            ><a href="#materials" data-i18n="idxMaterials">04 / 准备资料</a
+            ><a href="#terms" data-i18n="idxTerms">05 / 服务条款</a
+            ><a href="#inquiry" data-i18n="idxInquiry">06 / 联系委托</a>
           </nav>
         </aside>
         <div class="order-content">
-          <section
-            id="service"
-            aria-labelledby="serviceTitle"
-          >
-            <span class="order-kicker">01 / SERVICE</span>
-            <h2 id="serviceTitle">制作内容</h2>
-            <p>根据角色立绘制作 VTuber 三维模型，包含标准 2D 原画风还原（Art Mimic）。</p>
+          <section id="service" aria-labelledby="serviceTitle">
+            <span class="order-kicker">01 / SERVICE &amp; PRICING</span>
+            <h2 id="serviceTitle" data-i18n="secServiceTitle">制作内容与报价</h2>
+            <p data-i18n="secServiceLead">根据角色立绘制作 VTuber / 游戏级三维模型，包含标准 2D 原画风还原（Art Mimic）。</p>
+            <div class="tier-grid">
+              <article class="tier-card">
+                <span class="tier-badge" data-i18n="tier1Badge">STANDARD</span>
+                <h3 data-i18n="tier1Title">纯手绘 2D 风格</h3>
+                <p class="tier-price" data-i18n="tier1Price">$1,000 USD 起</p>
+                <p class="tier-time" data-i18n="tier1Time">参考工期：开工后约 6–8 周</p>
+                <ul class="tier-points">
+                  <li data-i18n="tier1P1">纯手绘 2D 卡通风上色与原画轮廓还原</li>
+                  <li data-i18n="tier1P2">含 1 种主交付格式（VRM 或 VRChat）</li>
+                  <li data-i18n="tier1P3">15 种基础口型 + 5 种免费自定义表情</li>
+                  <li data-i18n="tier1P4">基础 VRM SpringBone 头发与服装物理</li>
+                </ul>
+              </article>
+              <article class="tier-card tier-card-featured">
+                <span class="tier-badge" data-i18n="tier2Badge">RECOMMENDED · HIGH DETAIL</span>
+                <h3 data-i18n="tier2Title">超高质量游戏级</h3>
+                <p class="tier-price" data-i18n="tier2Price">$1,500 USD 起</p>
+                <p class="tier-time" data-i18n="tier2Time">参考工期：开工后约 2 个月+（8–10 周）</p>
+                <ul class="tier-points">
+                  <li data-i18n="tier2P1">游戏级别精雕布线、多套高精度贴图与法线/MatCap</li>
+                  <li data-i18n="tier2P2">含 1 种主交付格式（VRM 或 VRChat）</li>
+                  <li data-i18n="tier2P3">15 种基础口型 + 5 种免费自定义表情</li>
+                  <li data-i18n="tier2P4">高精度头发与服饰物理（支持加购 Magica Cloth 2）</li>
+                </ul>
+              </article>
+            </div>
             <dl class="order-facts">
               <div>
-                <dt>交付格式</dt>
+                <dt data-i18n="factFmtDt">交付格式</dt>
                 <dd>
-                  默认含 1 种主格式：VRM（Warudo / VSeeFace / 3tene）或 VRChat（Unitypackage + FBX）
-                  <small>同时需要 VRM 与 VRChat 双格式可加购 Dual-Format（+$100）。</small>
+                  <span data-i18n="factFmtMain">默认含 1 种主格式：VRM（Warudo / VSeeFace / 3tene）或 VRChat（Unitypackage + FBX）</span>
+                  <small data-i18n="factFmtSub">同时需要 VRM 与 VRChat 双格式可加购 Dual-Format（+$100）。</small>
                 </dd>
               </div>
               <div>
-                <dt>参考交期</dt>
+                <dt data-i18n="factTimeDt">参考交期</dt>
                 <dd>
-                  纯手绘 2D 档开工后约 6–8 周；超高质量游戏级开工后约 2 个月+（8–10 周）
-                  <small>具体交期视角色复杂度、加购项目及当前排期在确认委托时统一确定。</small>
+                  <span data-i18n="factTimeMain">纯手绘 2D 档开工后约 6–8 周；超高质量游戏级开工后约 2 个月+（8–10 周）</span>
+                  <small data-i18n="factTimeSub">具体交期视角色复杂度、加购项目及当前排期在确认委托时统一确定。</small>
                 </dd>
               </div>
               <div>
-                <dt>参考表情</dt>
-                <dd>15 种口型 + 5 种免费自定义表情（基础包含 VRM SpringBone 头发与服装物理）</dd>
+                <dt data-i18n="factExprDt">参考表情</dt>
+                <dd data-i18n="factExprMain">15 种口型 + 5 种免费自定义表情（基础包含 VRM SpringBone 头发与服装物理）</dd>
               </div>
               <div>
-                <dt>价格</dt>
+                <dt data-i18n="factPriceDt">定价方式</dt>
                 <dd>
-                  纯手绘 2D 风格 $1,000 USD 起 ／ 超高质量游戏级 $1,500 USD 起
-                  <small>最终价格根据角色设计与追加需求确认；支持 VGen 下单或博客直约表单估算。</small>
+                  <span data-i18n="factPriceMain">纯手绘 2D 风格 $1,000 USD 起 ／ 超高质量游戏级 $1,500 USD 起</span>
+                  <small data-i18n="factPriceSub">最终价格根据角色设计与追加需求确认；支持 VGen 下单或直约报价表单估算（无额外 10% 附加费）。</small>
                 </dd>
               </div>
             </dl>
           </section>
-          <section
-            id="options"
-            aria-labelledby="optionsTitle"
-          >
+          <section id="options" aria-labelledby="optionsTitle">
             <span class="order-kicker">02 / OPTIONS</span>
-            <h2 id="optionsTitle">追加项目</h2>
+            <h2 id="optionsTitle" data-i18n="secOptionsTitle">追加项目</h2>
             <ul class="option-list">
-              <li>额外服装（+$400 起，视复杂度确认）</li>
-              <li>额外发型（+$300 起，视复杂度确认）</li>
-              <li>双格式交付 VRM + VRChat（+$100）</li>
-              <li>Magica Cloth 2 物理支持（+$100，含头发与服装，适用于 Unity / VRChat / Warudo）</li>
-              <li>ARKit 52 表情 / Perfect Sync 支持（+$100）</li>
-              <li>单独附带干净四边面头部网格供第三方做面捕（$0 免费提供）</li>
-              <li>MMD 表情制作（+$100）</li>
-              <li>额外自定义表情（+$10 / 个）</li>
-              <li>完整 Blender（.blend）原工程源文件（+30%）</li>
-              <li>部件显示 / 隐藏切换、Warudo 等定制设置（视需求另议）</li>
-              <li>加急制作 2–3 周（+40%，需先确认档期）</li>
-              <li>正式 3D 出道前保密（$0 免费等待出道后再公开；永久不公开 NDA +15%）</li>
+              <li data-i18n="opt1">额外服装（+$400 起，视复杂度确认）</li>
+              <li data-i18n="opt2">额外发型（+$300 起，视复杂度确认）</li>
+              <li data-i18n="opt3">双格式交付 VRM + VRChat（+$100）</li>
+              <li data-i18n="opt4">Magica Cloth 2 物理支持（+$100，含头发与服装，适用于 Unity / VRChat / Warudo）</li>
+              <li data-i18n="opt5">ARKit 52 表情 / Perfect Sync 支持（+$100）</li>
+              <li data-i18n="opt6">单独附带干净四边面头部网格供第三方做面捕（$0 免费提供）</li>
+              <li data-i18n="opt7">MMD 表情制作（+$100）</li>
+              <li data-i18n="opt8">额外自定义表情（+$10 / 个）</li>
+              <li data-i18n="opt9">完整 Blender（.blend）原工程源文件（+30%）</li>
+              <li data-i18n="opt10">暂无完整人设三视图（+10%，辅助设定）</li>
+              <li data-i18n="opt11">加急制作 2–3 周（+40%，需先确认档期）</li>
+              <li data-i18n="opt12">正式 3D 出道前保密（$0 免费等待出道后再公开；永久不公开 NDA +15%）</li>
             </ul>
-            <p class="order-note">以上加购项与 VGen 表单完全对齐；具体复杂度及最终价格会在看到三视图后一并确认。</p>
+            <p class="order-note" data-i18n="optNote">以上加购项与 VGen 表单完全对齐；具体复杂度及最终价格会在看到三视图后一并确认。</p>
           </section>
-          <section
-            id="process"
-            aria-labelledby="processTitle"
-          >
+          <section id="process" aria-labelledby="processTitle">
             <span class="order-kicker">03 / PROCESS</span>
-            <h2 id="processTitle">交付流程</h2>
+            <h2 id="processTitle" data-i18n="secProcessTitle">交付流程</h2>
             <ol class="process-list" data-delivery-process>
-              <li>
-                <h3>确认需求与付款计划（四段式 30% / 25% / 25% / 20% 或 50/50 分两期）</h3>
-              </li>
-              <li>
-                <h3>支付首期定金（30% 或 50%）并开始制作</h3>
-              </li>
-              <li>
-                <h3>每 1–2 周一次进度汇报（白膜、贴图等关键节点确认并按反馈修改）</h3>
-              </li>
-              <li>
-                <h3>完成贴图、表情与引擎物理调试并预览确认</h3>
-              </li>
-              <li>
-                <h3>付清剩余尾款</h3>
-              </li>
-              <li>
-                <h3>交付全部最终模型文件（7 日内免费修复漏绑定或物理问题）</h3>
-              </li>
+              <li><h3 data-i18n="del1">确认需求与付款计划（四段式 30% / 25% / 25% / 20% 或 50/50 分两期）</h3></li>
+              <li><h3 data-i18n="del2">支付首期定金（30% 或 50%）并开始制作</h3></li>
+              <li><h3 data-i18n="del3">每 1–2 周一次进度汇报（白膜、贴图等关键节点确认并按反馈修改）</h3></li>
+              <li><h3 data-i18n="del4">完成贴图、表情与引擎物理调试并预览确认</h3></li>
+              <li><h3 data-i18n="del5">付清剩余尾款</h3></li>
+              <li><h3 data-i18n="del6">交付全部最终模型文件（7 日内免费修复漏绑定或物理问题）</h3></li>
             </ol>
-            <p class="order-note">
+            <p class="order-note" data-i18n="delNote">
               若选择四段式付款，节点为：30% 定金 → 25% 白膜确认 → 25% 贴图完成 → 20% 引擎/绑定交付尾款（支持 VGen 里程碑或直约合同跨境转账）。
             </p>
-            <h3 class="order-subtitle">模型制作流程</h3>
+            <h3 class="order-subtitle" data-i18n="modelStepsTitle">模型制作流程</h3>
             <ol class="process-list" data-model-process>
-              <li><h3>粗模造型</h3></li>
-              <li><h3>细节造型</h3></li>
-              <li><h3>绑定 / 蒙皮（关联模型与骨骼）</h3></li>
-              <li><h3>UV 展开</h3></li>
-              <li><h3>贴图绘制 / 上色</h3></li>
-              <li><h3>表情制作</h3></li>
-              <li><h3>VRM 设置</h3></li>
+              <li><h3 data-i18n="ms1">粗模造型</h3></li>
+              <li><h3 data-i18n="ms2">细节造型</h3></li>
+              <li><h3 data-i18n="ms3">绑定 / 蒙皮（关联模型与骨骼）</h3></li>
+              <li><h3 data-i18n="ms4">UV 展开</h3></li>
+              <li><h3 data-i18n="ms5">贴图绘制 / 上色</h3></li>
+              <li><h3 data-i18n="ms6">表情制作</h3></li>
+              <li><h3 data-i18n="ms7">VRM 设置</h3></li>
             </ol>
           </section>
-          <section
-            id="materials"
-            aria-labelledby="materialsTitle"
-          >
+          <section id="materials" aria-labelledby="materialsTitle">
             <span class="order-kicker">04 / MATERIALS</span>
-            <h2 id="materialsTitle">准备资料</h2>
-            <h3 class="order-subtitle">报价时提供的资料</h3>
+            <h2 id="materialsTitle" data-i18n="secMaterialsTitle">准备资料</h2>
+            <h3 class="order-subtitle" data-i18n="matBeforeTitle">报价时提供的资料</h3>
             <ul class="materials-list">
-              <li>角色正、侧、背面三视图或 Live2D 等清晰立绘（即使只有正侧背面三视图、没有其他补充图也完全可以制作；PNG / JPG 合并图即可）。</li>
-              <li>若有偏好的模型渲染风格或质感参考（如我的往期作品或理想效果参考图），欢迎一并提供。</li>
-              <li>考虑追加的项目与期望交付软件（VRM / Warudo / VRChat 等）。</li>
+              <li data-i18n="matB1">角色正、侧、背面三视图或 Live2D 等清晰立绘（即使只有正侧背面三视图、没有其他补充图也完全可以制作；PNG / JPG 合并图即可）。</li>
+              <li data-i18n="matB2">若有偏好的模型渲染风格或质感参考（如我的往期作品或理想效果参考图），欢迎一并提供。</li>
+              <li data-i18n="matB3">考虑追加的项目与期望交付软件（VRM / Warudo / VRChat 等）。</li>
             </ul>
-            <h3 class="order-subtitle">报价后、确认委托时提供的资料</h3>
+            <h3 class="order-subtitle" data-i18n="matAfterTitle">报价后、确认委托时提供的资料</h3>
             <ul class="materials-list">
-              <li>分层 PSD 文件（不强制要求；如果手头有分层 PSD 会更好，方便更精准还原遮挡结构与花纹）。</li>
-              <li>Live2D 表情截图，或预想 5 个免费基础表情的参考资料。</li>
-              <li>角色身高。</li>
-              <li>角色名字的拉丁字母拼写。</li>
-              <li>计划使用的 VRM / 直播导入软件（Warudo、VSeeFace、VRChat、TikTok LIVE 等）。</li>
+              <li data-i18n="matA1">分层 PSD 文件（不强制要求；如果手头有分层 PSD 会更好，方便更精准还原遮挡结构与花纹）。</li>
+              <li data-i18n="matA2">Live2D 表情截图，或预想 5 个免费基础表情的参考资料。</li>
+              <li data-i18n="matA3">角色身高。</li>
+              <li data-i18n="matA4">角色名字的拉丁字母拼写。</li>
+              <li data-i18n="matA5">计划使用的 VRM / 直播导入软件（Warudo、VSeeFace、VRChat、TikTok LIVE 等）。</li>
             </ul>
           </section>
           <section id="terms" aria-labelledby="termsTitle">
             <span class="order-kicker">05 / TERMS OF SERVICE</span>
-            <h2 id="termsTitle">服务条款与授权说明</h2>
+            <h2 id="termsTitle" data-i18n="secTermsTitle">服务条款与授权说明</h2>
             <p class="terms-source">
-              VGen 平台与直约频道适用统一标准条款，确保流程透明一致。<a
+              <span data-i18n="termsSourceLead">VGen 平台与直约频道适用统一标准条款，确保流程透明一致。</span><a
                 href="https://vgen.co/DongyunMegumi"
                 target="_blank"
                 rel="noopener noreferrer"
-                >VGen 主页与服务详情<i
+                ><span data-i18n="termsSourceLink">VGen 主页与服务详情</span><i
                   data-lucide="arrow-up-right"
                   aria-hidden="true"
                 ></i
@@ -185,53 +199,53 @@
             </p>
             <details open>
               <summary>
-                委托资格与付款<i data-lucide="plus" aria-hidden="true"></i>
+                <span data-i18n="tos1Title">委托资格与付款</span><i data-lucide="plus" aria-hidden="true"></i>
               </summary>
               <div>
-                <p>
+                <p data-i18n="tos1Body">
                   成年或由监护人订约；保证已获得角色设计资料的合法使用授权。标价所见即所得，不再另外加收 10% VGen 费用。可选四段式（30% 定金 → 25% 白膜 → 25% 贴图完成 → 20% 引擎/绑定交付）或 50/50 两期付款；收到当期款项后开工，已开工阶段的款项不可退。
                 </p>
               </div>
             </details>
             <details>
               <summary>
-                修改与交付<i data-lucide="plus" aria-hidden="true"></i>
+                <span data-i18n="tos2Title">修改与交付</span><i data-lucide="plus" aria-hidden="true"></i>
               </summary>
               <div>
-                <p>
+                <p data-i18n="tos2Body">
                   可在白膜、贴图及最终调试节点反馈修改，修改不包含推翻重做或新增服装设计；额外需求另行报价并可能延长工期。开工后纯手绘档参考工期约 6–8 周、游戏级约 2 个月+（8–10 周）。付清尾款后交付数字文件；交付后 7 天内可免费修复遗漏或绑定物理问题。
                 </p>
               </div>
             </details>
             <details>
               <summary>
-                取消与退款<i data-lucide="plus" aria-hidden="true"></i>
+                <span data-i18n="tos3Title">取消与退款</span><i data-lucide="plus" aria-hidden="true"></i>
               </summary>
               <div>
-                <p>
+                <p data-i18n="tos3Body">
                   若因委托人原因取消，已进入制作阶段的款项不予退还；若因制作者原因取消，未开始制作的阶段款项将全额退还。
                 </p>
               </div>
             </details>
             <details>
               <summary>
-                授权、署名与作品公开<i
+                <span data-i18n="tos4Title">授权、署名与作品公开</span><i
                   data-lucide="plus"
                   aria-hidden="true"
                 ></i>
               </summary>
               <div>
-                <p>
+                <p data-i18n="tos4Body">
                   制作者保留模型原始著作权及作品集展示权；客户获得专属、不可转让的使用权（请在社媒或直播简介署名 @DongyunMegumi）。个人使用以及盈利性质的直播、YouTube 视频、TikTok LIVE、MV 等商业数字内容均免费包含（+$0）；仅实体或数字周边衍生品销售（Merchandising）需要额外 +100% 商用周边授权。严禁转售、再分发或公开模型文件。制作期不剧透并等待正式 3D 出道后再公开免费（$0）；仅永久禁止放进作品集的 NDA 保密加收 +15%。
                 </p>
               </div>
             </details>
             <details>
               <summary>
-                沟通与直约说明<i data-lucide="plus" aria-hidden="true"></i>
+                <span data-i18n="tos5Title">沟通与直约说明</span><i data-lucide="plus" aria-hidden="true"></i>
               </summary>
               <div>
-                <p>
+                <p data-i18n="tos5Body">
                   支持中文、日语、英语通过 Email（dongyunmegumi@gmail.com）、VGen 站内或 X 私信沟通。通过 VGen 找到我的客户请全程在 VGen 平台内完成支付；通过博客直约的客户可通过上方表单计算报价后发邮件确认，双方签署电子委托合同并按约定跨境转账启动制作。
                 </p>
               </div>
@@ -243,22 +257,23 @@
             aria-labelledby="inquiryTitle"
           >
             <span class="order-kicker">06 / INQUIRY</span>
-            <h2 id="inquiryTitle">联系委托</h2>
-            <p>带上角色设定与用途，选择通过 VGen 下单或填写直约委托申请表单。</p>
+            <h2 id="inquiryTitle" data-i18n="secInquiryTitle">联系委托</h2>
+            <p data-i18n="secInquiryLead">带上角色设定与用途，选择通过 VGen 下单或填写直约委托申请表单。</p>
             <div class="order-actions">
               <a
                 class="order-primary"
                 href="https://vgen.co/DongyunMegumi"
                 target="_blank"
                 rel="noopener noreferrer"
-                >VGen 委托咨询<i
+                ><span data-i18n="btnVgen">VGen 委托咨询</span><i
                   data-lucide="arrow-up-right"
                   aria-hidden="true"
                 ></i></a
               ><a
                 class="order-primary order-primary-alt"
+                id="bottomApplyLink"
                 href="/commission/apply/"
-                >直接委托申请（报价表单）<i
+                ><span data-i18n="btnApply">直接委托申请（报价表单）</span><i
                   data-lucide="file-text"
                   aria-hidden="true"
                 ></i></a
@@ -267,7 +282,7 @@
                 href="https://x.com/DongyunMegumi"
                 target="_blank"
                 rel="noopener noreferrer"
-                >X / 联系我<i
+                ><span data-i18n="btnX">X / 联系我</span><i
                   data-lucide="arrow-up-right"
                   aria-hidden="true"
                 ></i
@@ -279,10 +294,10 @@
     </main>
     <footer class="order-footer">
       <a href="/"
-        >返回首页<i data-lucide="arrow-up-left" aria-hidden="true"></i></a
+        ><span data-i18n="footerHome">返回首页</span><i data-lucide="arrow-up-left" aria-hidden="true"></i></a
       ><span>© 2026 MEGUMI</span
       ><a href="/models/"
-        >模型总览<i data-lucide="arrow-up-right" aria-hidden="true"></i
+        ><span data-i18n="footerModels">模型总览</span><i data-lucide="arrow-up-right" aria-hidden="true"></i
       ></a>
     </footer>
   </body>

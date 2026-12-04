@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#f4f4f4" />
     <title>直接委托申请 | 東雲 Megumi</title>
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
     <link rel="stylesheet" href="/home/style.css" />
     <link rel="stylesheet" href="/home/brand.css" />
     <link rel="stylesheet" href="/commission/style.css" />
@@ -16,7 +17,7 @@
   <body class="order-page">
     <a class="skip-link" href="#booking" data-i18n="skip">Skip to booking form</a>
     <header class="site-header order-header">
-      <a class="brand-logo" href="/" aria-label="東雲 Megumi Home"
+      <a class="brand-logo" href="/" aria-label="東雲 Megumi Home" data-i18n-aria-label="brandHome"
         ><img
           class="brand-image"
           data-brand="light"
@@ -26,17 +27,17 @@
           height="758"
       /></a>
       <div class="header-right">
-        <nav aria-label="Commission navigation">
-          <a href="/" data-i18n="navHome">Home</a
-          ><a href="/models/" data-i18n="navModels">Models</a
-          ><a href="/commission/" aria-current="page" data-i18n="navCommissions"
-            >Commissions</a
-          >
+        <nav aria-label="站点导航" data-i18n-aria-label="siteNav">
+          <a href="/models/">MODELS</a
+          ><a href="/news/">NEWS</a
+          ><a href="/about/">ABOUT</a
+          ><a href="/archive/">ARCHIVE</a
+          ><a href="/commission/" aria-current="page">CONTACT</a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="language">
           <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
         </div>
       </div>
     </header>
@@ -160,7 +161,7 @@
                           <span data-i18n="addExpr">Custom Facial Expressions (+$10 / each, 5 already free)</span>
                         </span>
                         <span class="stepper">
-                          <button type="button" id="exprMinus" aria-label="Decrease expressions">−</button>
+                          <button type="button" id="exprMinus" aria-label="Decrease expressions" data-i18n-aria-label="decreaseExpressions">−</button>
                           <input
                             type="number"
                             id="exprCount"
@@ -169,8 +170,9 @@
                             min="0"
                             max="30"
                             aria-label="Custom expression count"
+                            data-i18n-aria-label="expressionCount"
                           />
-                          <button type="button" id="exprPlus" aria-label="Increase expressions">+</button>
+                          <button type="button" id="exprPlus" aria-label="Increase expressions" data-i18n-aria-label="increaseExpressions">+</button>
                         </span>
                       </div>
                       <label class="addon-row">
@@ -271,6 +273,7 @@
                           id="clientName"
                           name="clientName"
                           placeholder="e.g. Akira (@akira_vt)"
+                          data-i18n-placeholder="namePlaceholder"
                         />
                       </label>
                       <label class="field">
@@ -289,6 +292,7 @@
                           id="targetStart"
                           name="targetStart"
                           placeholder="e.g. Ready now / Jan 21, 2027 (Feb–Mar slot)"
+                          data-i18n-placeholder="startPlaceholder"
                         />
                       </label>
                       <label class="field">
@@ -308,6 +312,7 @@
                         name="clientNotes"
                         rows="3"
                         placeholder="Target app (Warudo/VRChat/TikTok LIVE), preferred shading style, extra outfits, or questions..."
+                        data-i18n-placeholder="notesPlaceholder"
                       ></textarea>
                     </label>
                   </fieldset>
@@ -359,6 +364,12 @@
                       </button>
                     </div>
                     <p id="copyFeedback" class="copy-feedback" role="status"></p>
+                    <div id="manualCopyBlock" hidden>
+                      <label class="field">
+                        <span data-i18n="manualCopyLabel">Text to copy manually</span>
+                        <textarea id="manualCopyText" rows="6" readonly aria-describedby="copyFeedback"></textarea>
+                      </label>
+                    </div>
                     <div class="vgen-fallback">
                       <a href="/commission/" data-i18n="backCommission"
                         >← Back to Commission Info &amp; Terms</a
@@ -383,7 +394,7 @@
 
     <dialog id="contractDialog" class="contract-dialog" aria-labelledby="contractDocTitle">
       <div class="contract-toolbar no-print">
-        <span data-i18n="contractHint">Commission Agreement Preview (Print → Save as PDF)</span>
+        <span id="contractDocTitle" data-i18n="contractHint">Commission Agreement Preview (Print → Save as PDF)</span>
         <div class="contract-toolbar-actions">
           <button type="button" id="printContractBtn" class="order-primary">
             <span data-i18n="btnPrintContract">Print / Save PDF</span>

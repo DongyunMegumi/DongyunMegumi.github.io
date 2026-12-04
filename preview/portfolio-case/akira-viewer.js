@@ -1,18 +1,22 @@
 // 晶的模型预览。交互与 Sumi 页的 viewer.js 保持一致：
-// 「立绘与模型 / 白模与贴图」两个模式 tab、拖拽分界线做白模↔贴图对比、
-// 自动旋转、恢复正面、全屏、加载进度。
-// 与 Sumi 的区别只是不绑定立绘视角切换、动态 GIF 和细节截图（晶这些由页面上的图片承担）。
+// 正交相机平铺无光照纹理、鼠标中心缩放、平移与重置、
+// 「立绘与模型 / 白模与贴图」两个模式 tab、拖拽分界线对比、全屏、加载进度。
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { setupScrollReveal } from './scroll-reveal.js';
+import { prepareBrand } from '/home/brand.js';
 import { loadEncryptedModel } from '/model-crypto.js';
+
+setupScrollReveal();
+prepareBrand();
 
 const $ = id => document.getElementById(id);
 const viewport = $('modelCanvas');
 if (!viewport) throw new Error('modelCanvas missing');
 
 const state = { mode: 'pair', split: 50, ready: false, rotating: false, loading: false };
-let renderer, camera, controls, scene, records = [], home = null, matcap = null, frameRequest = 0;
+let renderer, camera, controls, scene, records = [], home = null, matcap = null, frameRequest = 0, lastTime = 0;
 
 const panel = $('showcasePanel');
 const modeButtons = [...document.querySelectorAll('[data-mode][role="tab"]')];
@@ -23,16 +27,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ---------- 材质变体：贴图版与白模版 ----------
 function materialVariants(original, matcapTexture) {
-  const map = original.map || null;
+  const map = original?.map || null;
   if (map) map.colorSpace = THREE.SRGBColorSpace;
   const common = {
     map,
     color: 0xffffff,
-    side: original.side ?? THREE.FrontSide,
-    transparent: original.transparent,
-    opacity: original.opacity,
-    alphaTest: original.alphaTest,
-    depthWrite: original.depthWrite,
+    side: original?.side ?? THREE.FrontSide,
+    transparent: Boolean(original?.transparent),
+    opacity: original?.opacity ?? 1,
+    alphaTest: original?.alphaTest ?? 0,
+    depthWrite: original?.depthWrite ?? true,
   };
   const base = new THREE.MeshBasicMaterial(common);
   const clay = new THREE.MeshMatcapMaterial({ ...common, matcap: matcapTexture });
@@ -44,6 +48,10 @@ function materialVariants(original, matcapTexture) {
     );
   };
   clay.customProgramCacheKey = () => 'akira-clay-v1';
+  if (original?.isOutline) {
+    base.visible = false;
+    clay.visible = false;
+  }
   return { base, clay };
 }
 
@@ -79,19 +87,31 @@ function renderScene() {
   }
 }
 
-function animate() {
+function animate(time) {
   frameRequest = 0;
+  const delta = Math.min((time - lastTime) / 1000 || 0, 0.05);
+  lastTime = time;
   controls.autoRotate = state.rotating;
-  controls.update();
+  const changed = controls.update(delta);
   renderScene();
+  if (state.rotating || changed) requestFrame();
 }
 
 function requestFrame() {
-  if (frameRequest || document.hidden) return;
+  if (!renderer || frameRequest || document.hidden) return;
   frameRequest = requestAnimationFrame(animate);
 }
 
 // ---------- 模式与分界线 ----------
+function setRotating(value) {
+  state.rotating = value;
+  if (controls) controls.autoRotate = value;
+  $('autoRotate').setAttribute('aria-pressed', String(value));
+  $('autoRotate').title = value ? '暂停自动旋转' : '自动旋转';
+  $('autoRotate').setAttribute('aria-label', $('autoRotate').title);
+  requestFrame();
+}
+
 function setMode(mode, updateUrl = true) {
   state.mode = mode;
   panel.dataset.mode = mode;
@@ -100,6 +120,7 @@ function setMode(mode, updateUrl = true) {
     button.setAttribute('aria-selected', String(selected));
     button.tabIndex = selected ? 0 : -1;
   });
+  panel.setAttribute('aria-labelledby', `mode-${mode}`);
   $('comparisonOverlay').hidden = mode !== 'compare';
   $('splitRange').hidden = mode !== 'compare';
   $('modelCaption').textContent = mode === 'compare' ? '白模 / 基础贴图' : '3D 模型 · base color';
@@ -108,7 +129,6 @@ function setMode(mode, updateUrl = true) {
     url.searchParams.set('mode', mode);
     history.replaceState(null, '', url);
   }
-  // 从对比切回单栏时重新算一次尺寸
   resize();
   requestFrame();
 }
@@ -144,7 +164,9 @@ function splitFromPointer(event) {
   setSplit(((event.clientX - box.left) / box.width) * 100);
 }
 splitLine.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
   event.preventDefault();
+  event.stopPropagation();
   splitLine.setPointerCapture(event.pointerId);
   splitFromPointer(event);
 });
@@ -155,39 +177,72 @@ splitLine.addEventListener('pointerup', event => {
   if (splitLine.hasPointerCapture(event.pointerId)) splitLine.releasePointerCapture(event.pointerId);
 });
 
-// ---------- 场景 ----------
+// ---------- 场景（与 viewer.js 对齐为正交相机 + 鼠标中心缩放） ----------
 function buildScene() {
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setClearColor(0xeaecef);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.autoClear = false;
+  renderer.domElement.setAttribute('aria-label', '晶 可交互三维模型');
+  renderer.domElement.tabIndex = 0;
   viewport.prepend(renderer.domElement);
 
   scene = new THREE.Scene();
-  camera = new THREE.PerspectiveCamera(30, 1, .01, 100);
-
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe3ee, 1.4));
+  camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = .08;
-  controls.enablePan = false;
-  controls.rotateSpeed = .72;
+  controls.dampingFactor = 0.12;
+  controls.enablePan = true;
+  controls.zoomToCursor = true;
+  controls.rotateSpeed = 0.72;
   controls.autoRotate = state.rotating;
-  controls.autoRotateSpeed = .9;
+  controls.autoRotateSpeed = 1.1;
+  controls.minPolarAngle = Math.PI * 0.12;
+  controls.maxPolarAngle = Math.PI * 0.88;
   controls.addEventListener('change', requestFrame);
+  controls.addEventListener('start', () => setRotating(false));
+
+  renderer.domElement.addEventListener('keydown', event => {
+    if (!state.ready) return;
+    if (['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      const offset = camera.position.clone().sub(controls.target);
+      offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), event.key === 'ArrowLeft' ? -0.1 : 0.1);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+      requestFrame();
+    }
+    if (event.key === 'Home') {
+      event.preventDefault();
+      resetCamera();
+    }
+  });
 
   new ResizeObserver(resize).observe(viewport);
   resize();
 }
 
+function updateProjection() {
+  if (!home) return;
+  const span = home.span * 1.1 * Math.max(1, 0.47 / camera.aspect);
+  camera.top = span / 2;
+  camera.bottom = -span / 2;
+  camera.left = (-span * camera.aspect) / 2;
+  camera.right = (span * camera.aspect) / 2;
+  camera.updateProjectionMatrix();
+}
+
 function resize() {
   if (!renderer) return;
-  const width = viewport.clientWidth;
-  const height = viewport.clientHeight;
-  if (!width || !height) return;
+  const width = Math.max(1, viewport.clientWidth);
+  const height = Math.max(1, viewport.clientHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  updateProjection();
   requestFrame();
 }
 
@@ -196,17 +251,31 @@ function frame(object) {
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   object.position.sub(center);
-  const radius = Math.max(size.x, size.y, size.z) * .5;
-  const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.26;
-  home = { distance };
-  camera.position.set(0, size.y * .04, distance);
-  camera.near = Math.max(.01, distance / 100);
-  camera.far = distance * 20;
-  camera.updateProjectionMatrix();
-  controls.target.set(0, 0, 0);
-  controls.minDistance = radius * .85;
-  controls.maxDistance = distance * 3;
+  const height = Math.max(size.y, size.x, 0.1);
+  const distance = height * 3;
+  home = {
+    span: height,
+    distance,
+    targetY: size.y * 0.02,
+  };
+  resetCamera();
+}
+
+function resetCamera() {
+  if (!home || !controls) return;
+  setRotating(false);
+  const damping = controls.enableDamping;
+  controls.enableDamping = false;
+  camera.zoom = 1;
+  updateProjection();
+  controls.target.set(0, home.targetY, 0);
+  camera.position.set(0, home.targetY, home.distance);
+  camera.lookAt(controls.target);
+  controls.minZoom = 0.5;
+  controls.maxZoom = 5;
   controls.update();
+  controls.enableDamping = damping;
+  requestFrame();
 }
 
 // ---------- 加载 ----------
@@ -223,7 +292,7 @@ async function load() {
     const bytes = await loadEncryptedModel(config, event => {
       if (!event.total) return;
       progress.value = Math.round((event.loaded / event.total) * 100);
-      $('loadText').textContent = `正在加载模型 ${progress.value}%`;
+      $('loadText').textContent = progress.value >= 100 ? '正在准备材质' : `正在加载模型 ${progress.value}%`;
     });
     if (!matcap) {
       matcap = await new THREE.TextureLoader().loadAsync('/asset/matcap.png');
@@ -239,21 +308,25 @@ async function load() {
     model.traverse(node => {
       if (!node.isMesh) return;
       node.frustumCulled = false;
-      const materials = Array.isArray(node.material) ? node.material : [node.material];
-      // 一个 mesh 只有一个材质时直接生成两套；多材质的情况逐个拆开不现实，取第一个。
-      const original = materials[0];
-      const variants = materialVariants(original, matcap);
-      records.push({ mesh: node, base: variants.base, clay: variants.clay });
-      node.material = variants.base;
+      const original = node.material;
+      const materials = Array.isArray(original) ? original : [original];
+      const variants = materials.map(mat => materialVariants(mat, matcap));
+      records.push({
+        mesh: node,
+        base: Array.isArray(original) ? variants.map(v => v.base) : variants[0].base,
+        clay: Array.isArray(original) ? variants.map(v => v.clay) : variants[0].clay,
+      });
+      node.material = records[records.length - 1].base;
     });
     scene.add(model);
     frame(model);
     state.ready = true;
+    viewport.dataset.ready = 'true';
     loadState.hidden = true;
-    if (!reduced.matches) {
-      state.rotating = true;
-      $('autoRotate').setAttribute('aria-pressed', 'true');
-    }
+    $('liveLabel').hidden = false;
+    ['autoRotate', 'resetView', 'fullscreen'].forEach(id => {
+      $(id).disabled = false;
+    });
     applyMaterials('base');
     renderScene();
   } catch (error) {
@@ -268,19 +341,8 @@ async function load() {
 }
 
 // ---------- 工具按钮 ----------
-$('autoRotate').addEventListener('click', event => {
-  const button = event.currentTarget;
-  state.rotating = !state.rotating;
-  button.setAttribute('aria-pressed', String(state.rotating));
-  requestFrame();
-});
-$('resetView').addEventListener('click', () => {
-  if (!home) return;
-  camera.position.set(0, 0, home.distance);
-  controls.target.set(0, 0, 0);
-  controls.update();
-  requestFrame();
-});
+$('autoRotate').addEventListener('click', () => setRotating(!state.rotating));
+$('resetView').addEventListener('click', resetCamera);
 $('fullscreen').addEventListener('click', async () => {
   const figure = viewport.closest('.model-figure');
   try {
@@ -291,7 +353,19 @@ $('fullscreen').addEventListener('click', async () => {
   }
 });
 retryButton.addEventListener('click', load);
-document.addEventListener('fullscreenchange', () => setTimeout(resize, 60));
+document.addEventListener('fullscreenchange', () => {
+  $('fullscreen').setAttribute('aria-pressed', String(Boolean(document.fullscreenElement)));
+  requestAnimationFrame(resize);
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    lastTime = performance.now();
+    requestFrame();
+  }
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) setRotating(false);
+});
 
 buildScene();
 setSplit(state.split);
@@ -299,3 +373,12 @@ const initialMode = new URLSearchParams(location.search).get('mode');
 setMode(initialMode === 'compare' ? 'compare' : 'pair', false);
 load();
 window.lucide?.createIcons();
+
+window.casePreview = {
+  get state() { return { ...state }; },
+  get camera() { return camera ? camera.position.toArray() : null; },
+  get zoom() { return camera?.zoom; },
+  get target() { return controls?.target.toArray(); },
+  get projection() { return camera?.type; },
+  snapshot() { renderScene(); return renderer?.domElement.toDataURL('image/png'); },
+};

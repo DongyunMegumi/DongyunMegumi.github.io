@@ -1,11 +1,13 @@
 import { setupScrollReveal } from "/scroll-reveal.js";
 import { prepareBrand } from "/home/brand.js";
 import { setupModelCollection } from "/models/collection.js";
+import { copyToClipboard } from "/home/clipboard.js";
 setupScrollReveal();
 const brandReady = prepareBrand();
 setupOpening(brandReady);
 setupModelCollection();
 setupAtmosphere();
+setupDiscordCopy();
 window.lucide?.createIcons();
 window.addEventListener("load", () => window.lucide?.createIcons(), {
   once: true,
@@ -156,4 +158,38 @@ function setupAtmosphere() {
   reduced.addEventListener("change", syncMotion);
   document.addEventListener("visibilitychange", syncMotion);
   syncMotion();
+}
+
+function setupDiscordCopy() {
+  document.querySelectorAll("[data-copy-discord]").forEach((button) => {
+    const status = button.closest(".sidebar-social, .frame-contact")
+      ?.querySelector(".social-copy-status, .contact-copy-status");
+    const label = button.closest(".sidebar-social") && button.querySelector("span");
+    const originalLabel = label?.textContent;
+    let labelTimer = 0;
+    let statusTimer = 0;
+    let copying = false;
+    button.addEventListener("click", async () => {
+      if (copying) return;
+      copying = true;
+      button.setAttribute("aria-busy", "true");
+      clearTimeout(labelTimer);
+      clearTimeout(statusTimer);
+      if (label) label.textContent = originalLabel;
+      const handle = button.dataset.copyDiscord;
+      const copied = await copyToClipboard(handle);
+      copying = false;
+      button.removeAttribute("aria-busy");
+      if (status) {
+        status.textContent = copied
+          ? `已复制 Discord：${handle}`
+          : `复制失败，请手动复制 Discord 用户名：${handle}`;
+        if (copied) statusTimer = setTimeout(() => { status.textContent = ""; }, 3500);
+      }
+      if (label && copied) {
+        label.textContent = "已复制";
+        labelTimer = setTimeout(() => { label.textContent = originalLabel; }, 1800);
+      }
+    });
+  });
 }

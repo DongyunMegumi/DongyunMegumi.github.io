@@ -25,6 +25,7 @@ function resolveRoute(url) {
   if (url === '/commission/style.css') return path.join(root, 'commission/style.css');
   if (url === '/commission/commission.js') return path.join(root, 'commission/commission.js');
   if (url === '/home/type.css') return path.join(root, 'home/type.css');
+  if (url === '/home/clipboard.js') return path.join(root, 'home/clipboard.js');
   if (['/home/fonts/jost.woff2', '/home/fonts/noto-sans-jp.woff2', '/home/fonts/noto-sans-sc.woff2'].includes(url)) return path.join(root, url.slice(1));
   if (url === '/home/assets/header-art.jpg') return local.homeBackground;
   if (url === '/home/assets/about-portrait.jpg') return local.homePortrait;

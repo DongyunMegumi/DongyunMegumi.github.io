@@ -6,12 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="東雲 MEGUMI 的角色作品案例：参考立绘、模型与制作过程。">
   <title>Sumi | 東雲 MEGUMI</title>
-  <link rel="stylesheet" href="/characters/character-cards.css">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/home/brand.css">
   <link rel="stylesheet" href="/home/type.css">
   <script src="/characters/assets/vendor/lucide.min.js" defer></script>
-  <script src="/characters/character-cards.js" defer></script>
   <script type="importmap">
     {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/","@pixiv/three-vrm":"/vendor/three-vrm.js"}}
   </script>
@@ -21,11 +20,13 @@
   <a class="skip-link" href="#showcase">跳转到作品</a>
   <header class="site-header wrap">
     <a class="brand brand-logo" href="/" aria-label="東雲 Megumi 首页"><img class="brand-image" data-brand="light" src="/home/assets/brand.png" alt="東雲 Megumi" width="2076" height="758"></a>
-    <nav class="desktop-nav" aria-label="主要导航">
-      <a href="/models/">模型总览</a><a href="#details">制作细节</a><a href="#motion">动态展示</a>
-      <a href="/news/">手记</a>
+    <nav class="desktop-nav" aria-label="站点导航">
+      <a href="/models/" aria-current="page">MODELS</a>
+      <a href="/news/">NEWS</a>
+      <a href="/about/">ABOUT</a>
+      <a href="/archive/">ARCHIVE</a>
+      <a class="nav-contact" href="/commission/">CONTACT<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </nav>
-    <a class="commission-link" href="/commission/">委托咨询<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
   </header>
 
   <main>
@@ -96,7 +97,7 @@
     <section class="contact-section wrap" aria-labelledby="contactTitle" data-scroll-reveal><p>COMMISSION</p><h2 id="contactTitle">让你的角色，走出画面。</h2><a href="https://vgen.co/DongyunMegumi" target="_blank" rel="noopener">联系委托<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></section>
   </main>
 
-  <footer class="site-footer wrap" data-scroll-reveal><a href="/" class="footer-brand">東雲 MEGUMI</a><span>© 2026 Megumi</span><a href="https://x.com/DongyunMegumi" target="_blank" rel="noopener">X / Twitter<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer>
+  <footer class="site-footer wrap" data-scroll-reveal><a href="/" class="footer-brand">東雲 MEGUMI</a><span>© 2026 Megumi</span><a href="/commission/">委托说明<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer>
   <dialog id="referenceDialog" aria-label="Sumi 完整角色设定图"><button class="icon-button close-dialog" id="closeReference" title="关闭设定图" aria-label="关闭设定图"><i data-lucide="x" aria-hidden="true"></i></button><img src="/asset/reference.png" alt="Sumi 正面、侧面、背面完整角色设定图"><p>Sumi · Character reference</p></dialog>
   <dialog id="motionDialog" aria-label="Sumi 动态展示"><button class="icon-button close-dialog" id="closeMotion" title="关闭动态展示" aria-label="关闭动态展示"><i data-lucide="x" aria-hidden="true"></i></button><img id="motionDialogImage" alt="Sumi 角色动作演示放大画面"><div class="motion-dialog-caption"><p>Sumi · Motion</p><button class="icon-button" id="motionDialogPlay" title="停止动态展示" aria-label="停止动态展示" aria-pressed="true"><i data-lucide="square" aria-hidden="true"></i></button></div></dialog>
 </body>

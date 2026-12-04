@@ -79,7 +79,7 @@ SHOWCASE_BAR = '''      <div class="showcase-bar">
       </div>'''
 
 MODEL_FIGURE = '''        <div class="model-figure">
-          <div class="stage-caption"><span>02</span><span id="modelCaption">3D 模型 · base color</span><span class="model-live" id="liveLabel"><span aria-hidden="true"></span>实时</span></div>
+          <div class="stage-caption"><span>02</span><span id="modelCaption">3D 模型 · base color</span><span class="model-live" id="liveLabel" hidden><span aria-hidden="true"></span>实时</span></div>
           <div class="model-canvas" id="modelCanvas">
             <div class="load-state" id="loadState" role="status"><span class="loading-ring" aria-hidden="true"></span><span id="loadText">正在加载模型</span><progress id="loadProgress" max="100" value="0" aria-label="模型加载进度"></progress><button id="retryModel" hidden>重新加载</button></div>
             <div class="comparison-overlay" id="comparisonOverlay" hidden>
@@ -90,9 +90,9 @@ MODEL_FIGURE = '''        <div class="model-figure">
           <div class="model-bottom-bar">
             <input id="splitRange" type="range" min="0" max="100" value="50" aria-label="白模与贴图分界线" aria-valuetext="白模 50%，贴图 50%" hidden>
             <div class="model-tools" role="group" aria-label="模型操作">
-              <button class="icon-button" id="autoRotate" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><i data-lucide="rotate-3d" aria-hidden="true"></i></button>
-              <button class="icon-button" id="resetView" title="恢复正面视角" aria-label="恢复正面视角"><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
-              <button class="icon-button" id="fullscreen" title="全屏查看模型" aria-label="全屏查看模型"><i data-lucide="maximize" aria-hidden="true"></i></button>
+              <button class="icon-button" id="autoRotate" title="自动旋转" aria-label="自动旋转" aria-pressed="false" disabled><i data-lucide="rotate-3d" aria-hidden="true"></i></button>
+              <button class="icon-button" id="resetView" title="恢复正面视角" aria-label="恢复正面视角" disabled><i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+              <button class="icon-button" id="fullscreen" title="全屏查看模型" aria-label="全屏查看模型" aria-pressed="false" disabled><i data-lucide="maximize" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>'''
@@ -105,7 +105,7 @@ TEMPLATE = '''<!doctype html>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="{name}：{meta}，{type}。">
   <title>{name} | 東雲 MEGUMI</title>
-  <link rel="stylesheet" href="/characters/character-cards.css">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/home/brand.css">
   <link rel="stylesheet" href="/home/type.css">
@@ -117,14 +117,17 @@ TEMPLATE = '''<!doctype html>
   <a class="skip-link" href="#showcase">跳转到作品</a>
   <header class="site-header wrap">
     <a class="brand brand-logo" href="/" aria-label="東雲 Megumi 首页"><img class="brand-image" data-brand="light" src="/home/assets/brand.png" alt="東雲 Megumi" width="2076" height="758"></a>
-    <nav class="desktop-nav" aria-label="主要导航">
-      <a href="/models/">模型总览</a><a href="#details">制作细节</a><a href="/news/">手记</a>
+    <nav class="desktop-nav" aria-label="站点导航">
+      <a href="/models/" aria-current="page">MODELS</a>
+      <a href="/news/">NEWS</a>
+      <a href="/about/">ABOUT</a>
+      <a href="/archive/">ARCHIVE</a>
+      <a class="nav-contact" href="/commission/">CONTACT<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </nav>
-    <a class="commission-link" href="/commission/">委托咨询<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
   </header>
 
   <main>
-    <section class="case-heading wrap">
+    <section class="case-heading wrap" data-scroll-reveal>
       <div class="breadcrumb"><a href="/">首页</a><span aria-hidden="true">/</span><a href="/models/">模型总览</a><span aria-hidden="true">/</span><span>{name}</span></div>
       <div class="title-row"><div><h1 id="caseTitle">{name}<span>{sub}</span></h1><p class="project-type">{type}</p></div><span class="local-label">{badge}</span></div>
     </section>
@@ -188,7 +191,7 @@ TEMPLATE = '''<!doctype html>
     <section class="contact-section wrap" aria-labelledby="contactTitle"><p>COMMISSION</p><h2 id="contactTitle">让你的角色，走出画面。</h2><a href="https://vgen.co/DongyunMegumi" target="_blank" rel="noopener">联系委托<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></section>
   </main>
 
-  <footer class="site-footer wrap"><a href="/" class="footer-brand">東雲 MEGUMI</a><span>© 2026 Megumi</span><a href="https://x.com/DongyunMegumi" target="_blank" rel="noopener">X / Twitter<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer>
+  <footer class="site-footer wrap"><a href="/" class="footer-brand">東雲 MEGUMI</a><span>© 2026 Megumi</span><a href="/commission/">委托说明<i data-lucide="arrow-up-right" aria-hidden="true"></i></a></footer>
 
   <dialog id="referenceDialog" aria-label="{name} 完整原画"><button class="icon-button close-dialog" id="closeReference" title="关闭原画" aria-label="关闭原画"><i data-lucide="x" aria-hidden="true"></i></button><img id="referenceLarge" data-large="{art_large}" alt="{art_alt}"><p>{name} · Character reference</p></dialog>
 
@@ -266,7 +269,14 @@ for case in CASES:
         panel_class='duo' if case.get('model') else 'solo',
         panel_attrs=' data-mode="pair"' if case.get('model') else '',
         art_class=' full' if case.get('model') else '',
-        viewer_head=VIEWER_HEAD if case.get('model') else '',
+        viewer_head=VIEWER_HEAD if case.get('model') else '''  <script type="module">
+    import { setupScrollReveal } from '/scroll-reveal.js';
+    import { prepareBrand } from '/home/brand.js';
+    setupScrollReveal();
+    prepareBrand();
+    window.lucide?.createIcons();
+    window.addEventListener('load', () => window.lucide?.createIcons(), { once: true });
+  </script>''',
         showcase_bar=SHOWCASE_BAR if case.get('model') else '',
         model_figure=MODEL_FIGURE if case.get('model') else '',
         **{k: case[k] for k in ('name', 'sub', 'type', 'badge', 'meta', 'art', 'art_alt', 'credit', 'heading', 'art_large')},

@@ -69,7 +69,7 @@ for (const [destination, source] of Object.entries(pages)) {
 const files = [
   'style.css', 'viewer.js', 'model-crypto.js', 'scroll-reveal.js', 'akira-viewer.js',
   'home/style.css', 'home/frame.css', 'home/frame.js', 'home/brand.css', 'home/brand.js',
-  'home/type.css', 'home/pages.css', 'home/pages.js', 'home/journal.js',
+  'home/type.css', 'home/clipboard.js', 'home/pages.css', 'home/pages.js', 'home/journal.js',
   'home/fonts/jost.woff2', 'home/fonts/noto-sans-jp.woff2', 'home/fonts/noto-sans-sc.woff2',
   'models/style.css', 'models/models.js', 'models/collection.js', 'models/case.css',
   'models/nameplate-top.svg', 'models/nameplate-bottom.svg', 'models/portrait-panel.svg', 'models/portrait-art-mask.svg',

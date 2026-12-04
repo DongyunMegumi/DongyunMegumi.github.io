@@ -11,7 +11,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: 18px 0 0;
-  background: linear-gradient(180deg, #f6f7f9 0%, #ffffff 78%);
+  background: linear-gradient(180deg, #eaecef 0%, #f9f9fb 85%);
 }
 .showcase-panel.solo .reference-crop img {
   position: static;

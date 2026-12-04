@@ -404,7 +404,7 @@ async function loadModel() {
 
 function setupRenderer() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setClearColor(0xf5f4f7);
+  renderer.setClearColor(0xeaecef);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.autoClear = false;
