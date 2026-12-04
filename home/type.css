@@ -1,0 +1,220 @@
+@font-face {
+  font-family: "Jost";
+  src: url("/home/fonts/jost.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("/home/fonts/noto-sans-jp.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/home/fonts/noto-sans-sc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --sans:
+    "PingFang SC", "Microsoft YaHei UI", "Yu Gothic UI",
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+  --latin: "Jost", var(--sans);
+  --serif: var(--sans);
+  --mono: var(--latin);
+}
+html[lang="ja"] {
+  --sans:
+    "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo",
+    "Microsoft YaHei UI", sans-serif;
+}
+body {
+  font-family: var(--sans);
+}
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+.desktop-nav,
+.entry-nav,
+.frame-footer nav,
+.micro-label,
+.project-type,
+.breadcrumb,
+.article-meta,
+.models-page .portrait-name,
+.models-page .process-entry h3,
+.models-page .sample-dialog h2,
+.models-page .rail-controls output,
+.about-name span {
+  font-family: var(--latin);
+  font-weight: 300;
+}
+.frame-section-label h2,
+.title-row h1,
+.models-page .models-title h1,
+.page-main h1,
+.order-title h1 {
+  font-family: var(--latin);
+  font-weight: 400;
+}
+code,
+pre,
+kbd {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+* {
+  letter-spacing: 0;
+}
+.article-page {
+  --paper: #454b55;
+  --ink: #f4f4f4;
+  --rule: #cdd2db;
+  --pink: #915e72;
+  background: #f5f6fa;
+  color: #454b55;
+}
+.article-page .article-body {
+  color: #454b55;
+  font-size: 16px;
+}
+.article-page .article-body pre {
+  background: #e8eaee;
+}
+.article-page .article-body code {
+  font-family: "Cascadia Code", Consolas, monospace;
+}
+.article-page .article-meta {
+  color: #76808d;
+}
+
+.article-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.article-body figure {
+  margin: 36px 0;
+}
+.article-body figcaption {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #697482;
+}
+.article-body h3 {
+  margin: 38px 0 16px;
+  font-size: 21px;
+  line-height: 1.6;
+}
+.article-body h4 {
+  margin: 28px 0 12px;
+  font-size: 17px;
+}
+.article-body ol,
+.article-body ul {
+  padding-left: 1.8em;
+}
+.article-body li + li {
+  margin-top: 8px;
+}
+.article-body a {
+  color: #49659c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-body a[id] {
+  scroll-margin-top: 24px;
+}
+.article-toc {
+  padding: 18px 24px;
+  border: 1px solid #cdd2db;
+  border-radius: 8px;
+  background: #f6f7fa;
+}
+.article-toc summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.article-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 24px 0;
+  overscroll-behavior-x: contain;
+}
+.article-table table {
+  min-width: 640px;
+}
+.article-table:focus-visible {
+  outline: 2px solid #49659c;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .article-page .article-body {
+    font-size: 15px;
+  }
+}
+.article-page .brand-image {
+  width: 180px;
+}
+
+/* 全站统一按键与链接触感交互 */
+:where(.text-link, .hero-link, .notice-apply-link) {
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.text-link, .hero-link, .notice-apply-link) svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:where(.text-link, .hero-link, .notice-apply-link):hover svg {
+  transform: translate(3px, -3px);
+}
+:where(.text-link, .hero-link, .notice-apply-link):active {
+  transform: translateY(1px);
+}
+
+:where(.desktop-nav a, .page-header nav a, .order-header nav a, .models-page .site-header nav a) {
+  position: relative;
+  transition: color 0.2s ease, transform 0.18s ease;
+}
+:where(.desktop-nav a, .page-header nav a, .order-header nav a, .models-page .site-header nav a):active {
+  transform: translateY(1px);
+}
+
+:where(.icon-button, .rail-controls button) {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+:where(.icon-button, .rail-controls button):not(:disabled):hover {
+  transform: translateY(-1px) scale(1.06);
+}
+:where(.icon-button, .rail-controls button):not(:disabled):active {
+  transform: scale(0.92);
+}
+
+@keyframes quote-pop {
+  0% { transform: scale(1); color: #2f343b; }
+  45% { transform: scale(1.06); color: #876572; }
+  100% { transform: scale(1); color: #2f343b; }
+}
+@keyframes details-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+details[open] > div,
+details[open] > dl {
+  animation: details-reveal 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.text-link, .hero-link, .notice-apply-link, .icon-button, .rail-controls button) {
+    transition: none;
+  }
+  details[open] > div,
+  details[open] > dl {
+    animation: none;
+  }
+}

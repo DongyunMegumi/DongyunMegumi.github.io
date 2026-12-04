@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f4f4" />
+    <title>直接委托申请 | 東雲 Megumi</title>
+    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="stylesheet" href="/home/style.css" />
+    <link rel="stylesheet" href="/home/brand.css" />
+    <link rel="stylesheet" href="/commission/style.css" />
+    <link rel="stylesheet" href="/home/type.css" />
+    <script src="/characters/assets/vendor/lucide.min.js" defer></script>
+    <script type="module" src="/commission/apply/apply.js"></script>
+    <link rel="canonical" href="https://dongyunmegumi.github.io/commission/apply/">
+</head>
+  <body class="order-page">
+    <a class="skip-link" href="#booking" data-i18n="skip">Skip to booking form</a>
+    <header class="site-header order-header">
+      <a class="brand-logo" href="/" aria-label="東雲 Megumi Home" data-i18n-aria-label="brandHome"
+        ><img
+          class="brand-image"
+          data-brand="light"
+          src="/home/assets/brand.png"
+          alt="東雲 Megumi"
+          width="2076"
+          height="758"
+      /></a>
+      <div class="header-right">
+        <nav aria-label="站点导航" data-i18n-aria-label="siteNav">
+          <a href="/models/">MODELS</a
+          ><a href="/news/">NEWS</a
+          ><a href="/about/">ABOUT</a
+          ><a href="/archive/">ARCHIVE</a
+          ><a href="/commission/" aria-current="page">CONTACT</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="language">
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+          <button type="button" data-lang-btn="ja" aria-pressed="false">日本語</button>
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="order-main">
+      <p class="breadcrumb">
+        <a href="/" data-i18n="navHome">Home</a><span>/</span
+        ><a href="/commission/" data-i18n="navCommissions">Commissions</a><span>/</span
+        ><span data-i18n="breadcrumbApply">Direct Application</span>
+      </p>
+
+      <div class="order-title">
+        <h1>APPLY</h1>
+        <p data-i18n="heroSub">
+          Direct 3D VTuber Model Application · Quote Builder, Contract &amp; Email Booking
+        </p>
+      </div>
+
+      <p class="draft-notice" data-i18n="directBanner">
+        Official Direct Booking Form — Build your itemized estimate below, send via Gmail / email to dongyunmegumi@gmail.com, and sign the PDF Commission Agreement before transferring. Need buyer card protection? Book via VGen instead.
+      </p>
+
+      <div class="apply-layout">
+        <div class="order-content">
+          <section id="booking" aria-labelledby="bookingTitle">
+            <span class="order-kicker">DIRECT APPLICATION FORM</span>
+            <h2 id="bookingTitle" data-i18n="bookingTitle">Direct Booking &amp; Quote Builder</h2>
+            <p data-i18n="bookingLead">
+              Select your tier, options, and preferred payment schedule to calculate an itemized estimate, send via Gmail / email, or preview a printable Commission Agreement (PDF).
+            </p>
+
+            <form id="bookingForm" class="booking-form" novalidate>
+              <div class="form-grid">
+                <div class="form-main">
+                  <fieldset class="form-group">
+                    <legend data-i18n="fTierLabel">1. Quality Tier</legend>
+                    <div class="choice-cards two-col">
+                      <label class="choice-card">
+                        <input type="radio" name="tier" value="handpainted" />
+                        <span class="choice-title" data-i18n="optTierHP">Hand-Painted 2D Style</span>
+                        <span class="choice-meta">$1,000 USD</span>
+                      </label>
+                      <label class="choice-card">
+                        <input type="radio" name="tier" value="gameready" checked />
+                        <span class="choice-title" data-i18n="optTierGR">Game-Ready High-Detail</span>
+                        <span class="choice-meta">$1,500 USD</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-group">
+                    <legend data-i18n="fFormatLabel">2. Primary Delivery Format (1 Included)</legend>
+                    <div class="choice-cards two-col">
+                      <label class="choice-card">
+                        <input type="radio" name="format" value="vrm" checked />
+                        <span class="choice-title">VRM (Warudo / VSeeFace / 3tene)</span>
+                        <span class="choice-meta" data-i18n="includedLabel">Included</span>
+                      </label>
+                      <label class="choice-card">
+                        <input type="radio" name="format" value="vrchat" />
+                        <span class="choice-title">VRChat (Unitypackage + FBX)</span>
+                        <span class="choice-meta" data-i18n="includedLabel">Included</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-group">
+                    <legend data-i18n="fAddonsLabel">3. Optional Add-ons</legend>
+                    <div class="addon-list">
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="dualFormat" />
+                          <span data-i18n="addDual">Dual-Format Delivery (Both VRM &amp; VRChat)</span>
+                        </span>
+                        <span class="addon-price">+$100</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="mc2" />
+                          <span data-i18n="addMC2">Magica Cloth 2 Physics (Hair &amp; Cloth for Unity/VRChat/Warudo)</span>
+                        </span>
+                        <span class="addon-price">+$100</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="arkit" />
+                          <span data-i18n="addArkit">In-House 52 ARKit / Perfect Sync Blendshapes</span>
+                        </span>
+                        <span class="addon-price">+$100</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="mmd" />
+                          <span data-i18n="addMmd">MMD Blendshapes Support</span>
+                        </span>
+                        <span class="addon-price">+$100</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="quadMesh" />
+                          <span data-i18n="addQuad">Separate Quad-Topology Face Mesh (for external ARKit rigger)</span>
+                        </span>
+                        <span class="addon-price">$0</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="extraOutfit" />
+                          <span data-i18n="addOutfit">Extra Outfit (Starting rate)</span>
+                        </span>
+                        <span class="addon-price">+$400+</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="extraHair" />
+                          <span data-i18n="addHair">Extra Hairstyle (Starting rate)</span>
+                        </span>
+                        <span class="addon-price">+$300+</span>
+                      </label>
+                      <div class="addon-row addon-stepper-row">
+                        <span class="addon-check">
+                          <span data-i18n="addExpr">Custom Facial Expressions (+$10 / each, 5 already free)</span>
+                        </span>
+                        <span class="stepper">
+                          <button type="button" id="exprMinus" aria-label="Decrease expressions" data-i18n-aria-label="decreaseExpressions">−</button>
+                          <input
+                            type="number"
+                            id="exprCount"
+                            name="exprCount"
+                            value="0"
+                            min="0"
+                            max="30"
+                            aria-label="Custom expression count"
+                            data-i18n-aria-label="expressionCount"
+                          />
+                          <button type="button" id="exprPlus" aria-label="Increase expressions" data-i18n-aria-label="increaseExpressions">+</button>
+                        </span>
+                      </div>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="blendFile" />
+                          <span data-i18n="addBlend">Complete Original Blender (.blend) Source File</span>
+                        </span>
+                        <span class="addon-price">+30%</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="noRef" />
+                          <span data-i18n="addNoRef">No Existing Character Reference Sheet (Concept Help)</span>
+                        </span>
+                        <span class="addon-price">+10%</span>
+                      </label>
+                      <label class="addon-row">
+                        <span class="addon-check">
+                          <input type="checkbox" name="addon" value="rush" />
+                          <span data-i18n="addRush">Faster Delivery (2–3 weeks, subject to slot confirmation)</span>
+                        </span>
+                        <span class="addon-price">+40%</span>
+                      </label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-group">
+                    <legend data-i18n="fRightsLabel">4. Rights, Privacy &amp; Payment Schedule</legend>
+                    <div class="choice-stack">
+                      <span class="sub-legend" data-i18n="subLicense">License Scope</span>
+                      <div class="choice-cards two-col">
+                        <label class="choice-card">
+                          <input type="radio" name="license" value="content" checked />
+                          <span class="choice-title" data-i18n="licContent">Personal + Commercial Digital Content (Streams, YouTube, TikTok LIVE, MVs)</span>
+                          <span class="choice-meta" data-i18n="includedLabel">Included ($0)</span>
+                        </label>
+                        <label class="choice-card">
+                          <input type="radio" name="license" value="merch" />
+                          <span class="choice-title" data-i18n="licMerch">Commercial Merchandising (Physical / Digital Goods)</span>
+                          <span class="choice-meta">+100%</span>
+                        </label>
+                      </div>
+
+                      <span class="sub-legend" data-i18n="subPrivacy">Privacy &amp; Showcase</span>
+                      <div class="choice-cards three-col">
+                        <label class="choice-card">
+                          <input type="radio" name="privacy" value="public" checked />
+                          <span class="choice-title" data-i18n="privPublic">WIP &amp; Final Showcase OK</span>
+                          <span class="choice-meta">$0</span>
+                        </label>
+                        <label class="choice-card">
+                          <input type="radio" name="privacy" value="debut" />
+                          <span class="choice-title" data-i18n="privDebut">Private Until Official 3D Debut</span>
+                          <span class="choice-meta">$0</span>
+                        </label>
+                        <label class="choice-card">
+                          <input type="radio" name="privacy" value="nda" />
+                          <span class="choice-title" data-i18n="privNda">Permanent Portfolio NDA</span>
+                          <span class="choice-meta">+15%</span>
+                        </label>
+                      </div>
+
+                      <span class="sub-legend" data-i18n="subPayment">Payment Schedule &amp; Transfer Method</span>
+                      <div class="choice-cards three-col">
+                        <label class="choice-card choice-card-clean">
+                          <input type="radio" name="paymentPlan" value="fourStage" checked />
+                          <span class="choice-title" data-i18n="pay4Stage">4-Stage Milestones (30% / 25% / 25% / 20%)</span>
+                        </label>
+                        <label class="choice-card choice-card-clean">
+                          <input type="radio" name="paymentPlan" value="twoStage" />
+                          <span class="choice-title" data-i18n="pay2Stage">50 / 50 Split (50% Deposit + 50% Final)</span>
+                        </label>
+                        <label class="choice-card choice-card-clean">
+                          <input type="radio" name="paymentPlan" value="full" />
+                          <span class="choice-title" data-i18n="payFull">100% Upfront Payment</span>
+                        </label>
+                      </div>
+                      <div class="choice-cards two-col">
+                        <label class="choice-card choice-card-clean">
+                          <input type="radio" name="payMethod" value="direct" checked />
+                          <span class="choice-title" data-i18n="methodWise">Cross-Border Bank Transfer (Wise / HK Multi-Currency / SWIFT)</span>
+                        </label>
+                        <label class="choice-card choice-card-clean">
+                          <input type="radio" name="payMethod" value="paypal" />
+                          <span class="choice-title" data-i18n="methodWire">PayPal (Backup option if bank transfer is unavailable)</span>
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-group">
+                    <legend data-i18n="fClientLabel">5. Your Contact &amp; Character Info</legend>
+                    <div class="input-grid">
+                      <label class="field">
+                        <span data-i18n="lblName">Your Name / VTuber Handle *</span>
+                        <input
+                          type="text"
+                          id="clientName"
+                          name="clientName"
+                          placeholder="e.g. Akira (@akira_vt)"
+                          data-i18n-placeholder="namePlaceholder"
+                        />
+                      </label>
+                      <label class="field">
+                        <span data-i18n="lblEmail">Your Email Address *</span>
+                        <input
+                          type="email"
+                          id="clientEmail"
+                          name="clientEmail"
+                          placeholder="you@example.com"
+                        />
+                      </label>
+                      <label class="field">
+                        <span data-i18n="lblStart">Preferred Kickoff / Material Date</span>
+                        <input
+                          type="text"
+                          id="targetStart"
+                          name="targetStart"
+                          placeholder="e.g. Ready now / Jan 21, 2027 (Feb–Mar slot)"
+                          data-i18n-placeholder="startPlaceholder"
+                        />
+                      </label>
+                      <label class="field">
+                        <span data-i18n="lblRef">Reference Sheet Link (Google Drive / PNG / PSD)</span>
+                        <input
+                          type="url"
+                          id="refLink"
+                          name="refLink"
+                          placeholder="https://drive.google.com/..."
+                        />
+                      </label>
+                    </div>
+                    <label class="field field-full">
+                      <span data-i18n="lblNotes">Style Preferences, Extra Details or Questions</span>
+                      <textarea
+                        id="clientNotes"
+                        name="clientNotes"
+                        rows="3"
+                        placeholder="Target app (Warudo/VRChat/TikTok LIVE), preferred shading style, extra outfits, or questions..."
+                        data-i18n-placeholder="notesPlaceholder"
+                      ></textarea>
+                    </label>
+                  </fieldset>
+                </div>
+
+                <aside class="quote-summary" aria-live="polite">
+                  <div class="summary-card">
+                    <span class="order-kicker" data-i18n="sumKicker">ESTIMATED DIRECT QUOTE</span>
+                    <div class="summary-total">
+                      <strong id="quoteTotal">$1,500 USD</strong>
+                      <small id="quoteTimeline">Estimated turnaround: ~2 months+ (8–10 weeks)</small>
+                    </div>
+                    <dl id="quoteBreakdown" class="summary-breakdown"></dl>
+                    <div class="milestone-box">
+                      <span class="sub-legend" data-i18n="sumMilestones">Selected Payment Schedule</span>
+                      <ul id="milestoneList" class="milestone-list"></ul>
+                    </div>
+                    <p class="summary-footnote" data-i18n="sumFootnote">
+                      Final exact price is confirmed by email after reviewing your character reference sheet. Contract (PDF) is signed before any deposit is sent.
+                    </p>
+                    <div class="summary-actions">
+                      <a
+                        id="gmailBtn"
+                        class="order-primary"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=dongyunmegumi@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><span data-i18n="btnGmail">Open in Gmail (Web)</span>
+                        <i data-lucide="arrow-up-right" aria-hidden="true"></i
+                      ></a>
+                      <button type="button" id="copyBtn" class="order-secondary">
+                        <span data-i18n="btnCopy">Copy Inquiry Summary</span>
+                        <i data-lucide="copy" aria-hidden="true"></i>
+                      </button>
+                      <button type="button" id="copyEmailBtn" class="order-secondary">
+                        <span data-i18n="btnCopyEmail">Copy Email: dongyunmegumi@gmail.com</span>
+                        <i data-lucide="at-sign" aria-hidden="true"></i>
+                      </button>
+                      <a
+                        id="emailBtn"
+                        class="order-secondary"
+                        href="mailto:dongyunmegumi@gmail.com"
+                        ><span data-i18n="btnEmail">Open Local Mail App (Mailto)</span>
+                        <i data-lucide="mail" aria-hidden="true"></i
+                      ></a>
+                      <button type="button" id="contractBtn" class="order-secondary">
+                        <span data-i18n="btnContract">Preview / Print Contract (PDF)</span>
+                        <i data-lucide="file-text" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                    <p id="copyFeedback" class="copy-feedback" role="status"></p>
+                    <div id="manualCopyBlock" hidden>
+                      <label class="field">
+                        <span data-i18n="manualCopyLabel">Text to copy manually</span>
+                        <textarea id="manualCopyText" rows="6" readonly aria-describedby="copyFeedback"></textarea>
+                      </label>
+                    </div>
+                    <div class="vgen-fallback">
+                      <a href="/commission/" data-i18n="backCommission"
+                        >← Back to Commission Info &amp; Terms</a
+                      >
+                      <br />
+                      <a
+                        href="https://vgen.co/DongyunMegumi"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="vgenFallback"
+                        >Prefer card payment &amp; VGen platform protection? Book on VGen →</a
+                      >
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="contractDialog" class="contract-dialog" aria-labelledby="contractDocTitle">
+      <div class="contract-toolbar no-print">
+        <span id="contractDocTitle" data-i18n="contractHint">Commission Agreement Preview (Print → Save as PDF)</span>
+        <div class="contract-toolbar-actions">
+          <button type="button" id="printContractBtn" class="order-primary">
+            <span data-i18n="btnPrintContract">Print / Save PDF</span>
+          </button>
+          <button type="button" id="closeContractBtn" class="order-secondary">
+            <span data-i18n="btnClose">Close</span>
+          </button>
+        </div>
+      </div>
+      <article id="contractDocument" class="contract-doc"></article>
+    </dialog>
+
+    <footer class="order-footer">
+      <a href="/commission/"
+        ><span data-i18n="backCommissionShort">Back to Commission Info</span
+        ><i data-lucide="arrow-up-left" aria-hidden="true"></i></a
+      ><span>© 2026 東雲 MEGUMI</span
+      ><a href="/models/"
+        ><span data-i18n="footerModels">All Models</span
+        ><i data-lucide="arrow-up-right" aria-hidden="true"></i
+      ></a>
+    </footer>
+  </body>
+</html>
